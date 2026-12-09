@@ -6,6 +6,11 @@
         例: posts/why-i-built-ligastmir.html
      2. 下の【ここを編集】の箇所だけ書き換える（HTMLの他の部分は触らなくてOK）
      3. blog.html の記事一覧に、この記事へのリンクを1ブロック足す
+     4. sitemap.xml と feed.xml に、この記事の1行（1ブロック）を足す
+     5. 公開する記事では、下の <meta name="robots" content="noindex"> の行を消す
+        （消し忘れると検索に出ない）
+     ※ 【ここを編集①】の検索・SNS用の欄（説明文・URL・日付）も必ず埋める。
+        URL は https://curamar.space/posts/ファイル名.html の形。
      ============================================================ -->
 <head>
 <meta charset="UTF-8">
@@ -13,8 +18,31 @@
 <!-- これは記事の雛形（テンプレート）です。posts/ にコピーして使う前提のため検索避け。公開記事側では削除してOK。 -->
 <meta name="robots" content="noindex">
 
-<!-- 【ここを編集①】ブラウザのタブに出るタイトル -->
-<title>記事タイトル — curamar</title>
+<!-- 【ここを編集①】ブラウザのタブに出るタイトル＋検索・SNS用の欄
+     ・タイトル＝「記事タイトル | curamar」（検索結果に出る。全角30字くらいまでが見切れない）
+     ・説明文＝検索結果の下に出る2行。全角60〜120字。記事を読むと何がわかるか
+     ・URL＝4か所とも同じ（canonical・og:url・mainEntityOfPage）
+     ・日付＝公開日。直したら dateModified だけ変える（YYYY-MM-DD） -->
+<title>記事タイトル | curamar</title>
+<meta name="description" content="記事の説明文（全角60〜120字）">
+<link rel="canonical" href="https://curamar.space/posts/ファイル名.html">
+<link rel="alternate" type="application/rss+xml" title="curamar のブログ" href="https://curamar.space/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="curamar.space">
+<meta property="og:title" content="記事タイトル">
+<meta property="og:description" content="SNSで共有されたときの説明（短め）">
+<meta property="og:url" content="https://curamar.space/posts/ファイル名.html">
+<meta property="og:image" content="https://curamar.space/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="記事タイトル — curamar 開発日誌">
+<meta name="twitter:image" content="https://curamar.space/assets/og-image.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"記事タイトル","description":"記事の説明文","datePublished":"YYYY-MM-DD","dateModified":"YYYY-MM-DD","inLanguage":"ja","author":{"@type":"Person","name":"curamar","url":"https://curamar.space/about.html"},"publisher":{"@type":"Person","name":"curamar","url":"https://curamar.space/"},"image":"https://curamar.space/assets/og-image.png","mainEntityOfPage":"https://curamar.space/posts/ファイル名.html","isPartOf":{"@type":"Blog","name":"curamar 開発日誌","url":"https://curamar.space/blog.html"}}
+</script>
 
 <style>
   :root{

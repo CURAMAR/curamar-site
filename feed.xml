@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- ブログの更新情報（RSS）。新しい記事を書いたら、下の <item> を1つコピーして一番上に足す。
+     Discord の自動投稿ボットや RSS リーダーがここを見て、新しい記事に気づく。 -->
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+  <title>curamar のブログ</title>
+  <link>https://curamar.space/blog.html</link>
+  <atom:link href="https://curamar.space/feed.xml" rel="self" type="application/rss+xml"/>
+  <description>配信支援ツール Ligastmir の開発記・更新情報や、配信・創作活動の記録。</description>
+  <language>ja</language>
+  <lastBuildDate>Thu, 16 Jul 2026 20:00:00 +0900</lastBuildDate>
+  <item>
+    <title>「AIと一緒に作る」って、正直どうなの</title>
+    <link>https://curamar.space/posts/building-with-ai.html</link>
+    <guid isPermaLink="true">https://curamar.space/posts/building-with-ai.html</guid>
+    <pubDate>Thu, 16 Jul 2026 20:00:00 +0900</pubDate>
+    <description>配信支援ツール Ligastmir はコードの大半をAI（Claude）と一緒に書いています。丸投げで勝手にできるわけではない。決めること、確かめること、そして「動いているように見えて実は動いていなかった」機能の話。</description>
+  </item>
+  <item>
+    <title>なぜ『Ligastmir』を作ったのか</title>
+    <link>https://curamar.space/posts/why-i-built-ligastmir.html</link>
+    <guid isPermaLink="true">https://curamar.space/posts/why-i-built-ligastmir.html</guid>
+    <pubDate>Mon, 29 Jun 2026 20:00:00 +0900</pubDate>
+    <description>配信支援ツール Ligastmir を作った理由。配信中の「手が足りない」瞬間から、必要な機能だけを一つにまとめるまで。めんどくさがりの個人配信者がAIと一緒に作った、開発日誌の第1話。</description>
+  </item>
+</channel>
+</rss>

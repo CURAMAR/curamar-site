@@ -175,10 +175,9 @@
 
     <!-- 2026-09-25: いまどこ？（配布中 → 次 → その次）。ここを見れば流れが分かる -->
     <div class="now">
-      <div class="step on"><span class="k">配布中</span><b>v1.0.2</b><span class="s">リハーサル・画面の見た目をそろえた</span></div>
-      <div class="step next"><span class="k">次</span><b>v1.0.3</b><span class="s">エンドロールの土台・中の Python を新しく</span></div>
-      <div class="step"><span class="k">その次</span><b>v1.0.4</b><span class="s">エンドロールに動画・クリップ／翻訳の案内</span></div>
-      <div class="step"><span class="k">その先</span><b>v1.1.0</b><span class="s">外部ツールとつなぐ</span></div>
+      <div class="step on"><span class="k">配布中</span><b>v1.0.3</b><span class="s">エンドロール・中の Python を新しく</span></div>
+      <div class="step next"><span class="k">次</span><b>v1.0.4</b><span class="s">エンドロールに動画・クリップ／翻訳の案内</span></div>
+      <div class="step"><span class="k">その次</span><b>v1.1.0</b><span class="s">外部ツールとつなぐ</span></div>
     </div>
 
     <div class="legend">
@@ -192,21 +191,6 @@
 
     <h2 class="dev">🔨 開発中 <span class="cnt">— 完成したものから次のバージョンに入ります（まだ配布していません）</span></h2>
     <div class="items">
-      <div class="item">
-        <div class="t">🎞 エンドロール（配信の締めくくり）</div>
-        <div class="d">配信の終わりに、その日コメントしてくれた人・フォロー・サブスク・チャネポなどを<strong>映画のスタッフロールのように流す</strong>機能です。見出しごとに「名前を出す／件数だけ／出さない」を選べて、文言も全部変えられます。ロールの途中で来たフォローも滑り込みで入ります。背景には自分の画像やループ動画、その日の Twitch クリップのサムネイルも使えます。名前を出す前には一度だけ注意を出します。</div>
-        <div class="meta"><span class="ver">v1.0.3 で土台</span></div>
-      </div>
-      <div class="item">
-        <div class="t">🐍 中の Python を新しい版に・部品の更新</div>
-        <div class="d">Ligastmir の中で動いている Python を 3.13 に切り替え、通信の部品（websockets）も、細かく刻んだメッセージで PC のメモリを使い切らせる攻撃への直しが入った版に上げます。設定はそのまま引き継がれます。</div>
-        <div class="meta"><span class="ver">v1.0.3</span></div>
-      </div>
-      <div class="item">
-        <div class="t">🧹 小さな使いやすさの直し</div>
-        <div class="d">ページを移ったら頭から表示する／翻訳が止まったときに「内蔵の翻訳」へ案内する／配信先を「Twitch のみ」にしているときは YouTube の認証エラーを出さない、など。</div>
-        <div class="meta"><span class="ver">v1.0.3</span></div>
-      </div>
       <div class="item">
         <div class="t">🎬 エンドロールに動画・クリップ</div>
         <div class="d">エンドロールの中に、その日の場面（OBS の画面の静止画・リプレイバッファの動画・Twitch クリップ）を流せるようにします。見た目と文言のプリセット、好きなフォントファイル、配信の外で OBS に通して試す機能も。</div>
@@ -286,7 +270,7 @@
       </div>
     </div>
 
-    <h2 class="done">✅ 実装済み <span class="cnt">— 配布中の v1.0.2 で使えます</span></h2>
+    <h2 class="done">✅ 実装済み <span class="cnt">— 配布中の v1.0.3 で使えます</span></h2>
     <p class="donenote">使える機能を分野ごとにまとめています（押すと開きます）。設定項目の一つひとつまで知りたいときは <a href="ligastmir-features.html">全機能・設定項目一覧</a>、版ごとの変更は <a href="changelog.html">更新履歴</a> へ。</p>
     <div class="dgroups">
       <details class="dgrp">
@@ -343,7 +327,7 @@
         </ul>
       </details>
       <details class="dgrp">
-        <summary>🎬 配信・OBS <span class="n">10</span></summary>
+        <summary>🎬 配信・OBS <span class="n">11</span></summary>
         <ul>
           <li>OBS連携（シーン切替・配信開始/停止）・同伴起動・配信タイトル/カテゴリ/サムネイルの変更（タイトルは Twitch / YouTube 両方へ一度に）<span class="ver">v0.7.0</span></li>
           <li>「同伴機能」ページ（VOICEVOX・棒読みちゃん・わんコメ・OBS を一緒に起動）<span class="ver">v0.7.2</span></li>
@@ -355,10 +339,11 @@
           <li>Twitch のチャットの自動再接続・配信画面の「👥 視聴者数」<span class="ver">v0.9.10</span></li>
           <li>視聴者数の見た目（背景の画像の大きさ・背景とアイコンの不透明度・Twitch のアイコンを付けたら「Twitch」の文字を消せる）<span class="ver">v1.0.1</span></li>
           <li>🎬 リハーサル（本番と同じ入口に練習の配信を流して、コメント・アラート・チャネポ・字幕が本番で出るかを配信の前に確かめる）<span class="ver">v1.0.2</span></li>
+          <li>🎞 エンドロール（今日来てくれた人の名前を流す・見出しごとに名前／人数だけ／出さない・背景の画像やループ動画・ED 用の曲に合わせる・滑り込み・その日の Twitch クリップのサムネイル）<span class="ver">v1.0.3</span></li>
         </ul>
       </details>
       <details class="dgrp">
-        <summary>🛟 安心・安全 <span class="n">11</span></summary>
+        <summary>🛟 安心・安全 <span class="n">12</span></summary>
         <ul>
           <li>「本物の確認」と起動時の自己チェック<span class="ver">v0.7.0</span></li>
           <li>セーフティ（軽い停止・外部一括切断・軽量モード）<span class="ver">v0.8.0</span></li>
@@ -371,10 +356,11 @@
           <li>インストーラー版（「次へ」で導入・更新は実行するだけ・データを残すアンインストール）・zip 版からの引き継ぎ・落ちた・固まった・電源が切れたあとの備え（壊れた設定の退避・前回の終わり方・固まった前の Ligastmir の終了）<span class="ver">v1.0.0</span></li>
           <li>インストーラー版へ引き継いだあと前の版の画面が開く不具合の修正・前の zip 版のショートカットを引き継ぎの窓からごみ箱へ<span class="ver">v1.0.1</span></li>
           <li>本番のチャネポの演出が黙って出ない不具合・閉じた直後に落ちる不具合の修正・軽量モードで字幕も止まることを表示・VOICEVOX 0.26／わんコメ 9.1 などへの対応<span class="ver">v1.0.2</span></li>
+          <li>中の Python を 3.13 に・通信の部品（websockets）を 17.4 に・YouTube のつなぎ直しで切れていた間のスパチャのアラートが出ない不具合の修正・総合診断が届いていない通知を名前で出す<span class="ver">v1.0.3</span></li>
         </ul>
       </details>
       <details class="dgrp">
-        <summary>🎨 画面・使いやすさ <span class="n">7</span></summary>
+        <summary>🎨 画面・使いやすさ <span class="n">8</span></summary>
         <ul>
           <li>ダッシュボードの構成の書き出し・取り込み<span class="ver">v0.8.0</span></li>
           <li>アプリの配色（テーマ7種＋好きな色）<span class="ver">v0.9.0</span></li>
@@ -383,6 +369,7 @@
           <li>設定を探す（Ctrl+K）・やりたいことから探す・ダッシュボードの新パネルと小さいパネル・左メニューの印<span class="ver">v0.9.8</span></li>
           <li>素材倉庫（画像・音・動画を本物のフォルダで整理・選ぶ窓でも絞り込み）<span class="ver">v0.9.9</span></li>
           <li>操作画面の全ページの見た目をそろえた（①②③ の段・プレビューは節の上に貼りつく・↗ 関係する設定）・ダッシュボードの 🎵 BGM 操作盤と 🪧 看板テロップ<span class="ver">v1.0.2</span></li>
+          <li>ページを移ったら頭から表示・翻訳が止まったら「内蔵の翻訳」へ案内・「Twitch のみ」なら YouTube の認証エラーを出さない<span class="ver">v1.0.3</span></li>
         </ul>
       </details>
     </div>

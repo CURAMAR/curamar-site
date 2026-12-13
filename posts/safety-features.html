@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>配信中に困ったとき、落ち着けるように — 開発日誌 第3話 | curamar</title>
+<meta name="description" content="配信支援ツール Ligastmir の「軽い停止」「軽量モード」「一括切断」「総合診断」「セーフモード起動」を作った理由。配信中のトラブルは起きる前提で、起きたときに慌てないための仕組みの話。開発日誌 第3話。">
+<link rel="canonical" href="https://curamar.space/posts/safety-features.html">
+<link rel="alternate" type="application/rss+xml" title="curamar のブログ" href="https://curamar.space/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="curamar.space">
+<meta property="og:title" content="配信中に困ったとき、落ち着けるように — 開発日誌 第3話">
+<meta property="og:description" content="派手じゃないけど、いちばん配信者のことを考えて作ったところ。配信中に困ったとき、落ち着いて対処するための仕組みの話。">
+<meta property="og:url" content="https://curamar.space/posts/safety-features.html">
+<meta property="og:image" content="https://curamar.space/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="配信中に困ったとき、落ち着けるように — curamar 開発日誌 第3話">
+<meta name="twitter:image" content="https://curamar.space/assets/og-image.png">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"BlogPosting","headline":"配信中に困ったとき、落ち着けるように","description":"配信支援ツール Ligastmir の「軽い停止」「軽量モード」「一括切断」「総合診断」「セーフモード起動」を作った理由。配信中のトラブルは起きる前提で、起きたときに慌てないための仕組みの話。開発日誌 第3話。","datePublished":"2026-12-13","dateModified":"2026-12-13","inLanguage":"ja","author":{"@type":"Person","name":"curamar","url":"https://curamar.space/about.html"},"publisher":{"@type":"Person","name":"curamar","url":"https://curamar.space/"},"image":"https://curamar.space/assets/og-image.png","mainEntityOfPage":"https://curamar.space/posts/safety-features.html","isPartOf":{"@type":"Blog","name":"curamar 開発日誌","url":"https://curamar.space/blog.html"}}
+</script>
+
+<style>
+  :root{
+    --bg:#0d1014;--bg-soft:#141a21;--bg-line:#1f2730;
+    --ink:#e8edf2;--ink-dim:#8a97a5;
+    --accent:#c8f542;--accent-cool:#5cc8ff;
+    --radius:14px;--maxw:760px;
+    --font-disp:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN",sans-serif;
+    --font-body:"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;
+    --font-mono:"SFMono-Regular",Consolas,"Courier New",monospace;
+    --cat-dev:#c8f542;--cat-write:#5cc8ff;--cat-note:#b78cff;
+  }
+  @media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.9;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent-cool)}
+  .grid-bg{position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.4;
+    background-image:linear-gradient(var(--bg-line) 1px,transparent 1px),linear-gradient(90deg,var(--bg-line) 1px,transparent 1px);
+    background-size:48px 48px;
+    mask-image:radial-gradient(ellipse 80% 50% at 50% 0%,#000 20%,transparent 70%);
+    -webkit-mask-image:radial-gradient(ellipse 80% 50% at 50% 0%,#000 20%,transparent 70%)}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;position:relative;z-index:1}
+
+  header{position:sticky;top:0;z-index:50;background:rgba(13,16,20,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--bg-line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:62px}
+  .logo{font-family:var(--font-mono);font-weight:700;letter-spacing:.05em;font-size:18px}
+  .logo .cura{color:var(--accent)}.logo .mar{color:var(--accent-cool)}
+  .back{font-size:14px;color:var(--ink-dim)}
+  .back:hover{color:var(--ink)}
+
+  article{padding:60px 0 40px}
+  .a-meta{display:flex;align-items:center;gap:12px;margin-bottom:20px}
+  .cat{font-family:var(--font-mono);font-size:11px;letter-spacing:.08em;padding:3px 10px;border-radius:999px;font-weight:700}
+  .cat.dev{color:var(--cat-dev);border:1px solid color-mix(in srgb,var(--cat-dev) 40%,transparent)}
+  .cat.write{color:var(--cat-write);border:1px solid color-mix(in srgb,var(--cat-write) 40%,transparent)}
+  .cat.note{color:var(--cat-note);border:1px solid color-mix(in srgb,var(--cat-note) 40%,transparent)}
+  .a-date{font-family:var(--font-mono);font-size:12px;color:var(--ink-dim)}
+  .a-title{font-family:var(--font-disp);font-size:clamp(26px,5vw,38px);font-weight:700;line-height:1.4;margin-bottom:40px}
+
+  /* 本文の体裁（書いた段落・見出し・引用が自動でこの見た目になる） */
+  .body p{margin-bottom:24px;font-size:16px}
+  .body h2{font-family:var(--font-disp);font-size:24px;font-weight:700;margin:48px 0 18px;padding-left:14px;border-left:3px solid var(--accent)}
+  .body h3{font-family:var(--font-disp);font-size:19px;font-weight:700;margin:36px 0 14px;color:var(--ink)}
+  .body ul,.body ol{margin:0 0 24px 24px}
+  .body li{margin-bottom:8px}
+  .body blockquote{border-left:3px solid var(--accent-cool);background:var(--bg-soft);padding:16px 20px;border-radius:0 10px 10px 0;margin-bottom:24px;color:var(--ink-dim)}
+  .body img{max-width:100%;border-radius:var(--radius);border:1px solid var(--bg-line);margin-bottom:24px}
+  .body code{font-family:var(--font-mono);background:var(--bg-soft);border:1px solid var(--bg-line);border-radius:6px;padding:2px 7px;font-size:14px;color:var(--accent)}
+  .body strong{color:var(--ink)}
+  .body a{border-bottom:1px solid transparent;transition:border-color .2s}
+  .body a:hover{border-color:var(--accent-cool)}
+
+  .a-foot{border-top:1px solid var(--bg-line);margin-top:50px;padding-top:30px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px}
+  .a-foot .back-btn{font-size:14px;color:var(--accent-cool)}
+  .a-foot .share{font-family:var(--font-mono);font-size:12px;color:var(--ink-dim)}
+
+  footer{border-top:1px solid var(--bg-line);padding:34px 0;margin-top:30px}
+  .foot{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+  .foot .links{display:flex;gap:18px;font-size:14px}
+  .foot .links a{color:var(--ink-dim)}.foot .links a:hover{color:var(--accent)}
+  .foot .cp{font-family:var(--font-mono);font-size:12px;color:var(--ink-dim)}
+</style>
+</head>
+<body>
+<div class="grid-bg"></div>
+
+<header>
+  <div class="wrap nav">
+    <a href="../index.html" class="logo"><span class="cura">cura</span><span class="mar">mar</span></a>
+    <a href="../blog.html" class="back">← ブログ一覧</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <article>
+    <div class="a-meta">
+      <span class="cat dev">開発日誌</span>
+      <span class="a-date">2026.12.13</span>
+    </div>
+
+    <h1 class="a-title">配信中に困ったとき、落ち着けるように</h1>
+
+    <div class="body">
+
+      <p>お久しぶりです。第2話から、気づけば5か月経っていました。その間に Ligastmir は v1.0 になり、今は v1.0.3 まで来ています。作るほうに夢中で、書くほうがおろそかになっていました。めんどくさがりなので。</p>
+      <p>で、前回の最後に予告した話を、ちゃんと書きます。<strong>「配信中に困ったとき、落ち着いて対処するための仕組み」</strong>の話です。</p>
+      <p>配信している人なら、たぶん一度はあると思うんです。配信中に何かがおかしくなって、頭が真っ白になる瞬間。</p>
+
+      <blockquote>以前使っていたコメビューを表示させるツール、ある時急に動き出したんです……誰も配信に来ていないのに。<br>
+      別にホラーでもなんでもないんですが、どうやら混線する仕組みになっていたらしく、名前も知らない海外の配信者の方のチャットを引っ張ってきていて、英語の文章が大量に流れてきました。<br>
+      焦りに焦って、片っ端からブロックしようかとも思ったんですが、そこで冷静になれて本当に良かったです。</blockquote>
+
+      <p>こういうとき、いちばん困るのは<strong>「何を止めればいいか分からない」</strong>ことでした。リスナーは見ているし、しゃべりも止めたくない。でも配信を切るのは大げさすぎる。</p>
+      <p>だから最初に作ったのが<strong>「軽い停止」</strong>です。</p>
+      <p>どのページにいても、画面上のボタンひとつで、読み上げ・翻訳・演出だけを止められます。コメントの表示と日本語の字幕は続きます。配信は止めずに、うるさくなりそうなものだけ黙らせる。この<strong>「止めずに」</strong>がいちばん大事なところです。落ち着いたら「▶ 再開」で全部戻ります。</p>
+
+      <p>もう少し深刻なときのために、段階を分けた道具も用意しました。</p>
+      <ul>
+        <li>PC が重いときは<strong>「軽量モード」</strong>。字幕や読み上げなど重い処理をまとめて止めて、配信そのものに力を回します。</li>
+        <li>つながり方がおかしいときは<strong>「一括切断」</strong>。Twitch や OBS など、外との接続をまとめて切れます。さっきの混線みたいなときは、まずこれです。</li>
+      </ul>
+      <p>「全部止める」ボタンひとつにしなかったのは、困り度合いによって止めたいものが違うからです。小さな困りごとに大きなハンマーを振ると、配信の楽しい部分まで止まってしまうので。</p>
+
+      <p>そして、もうひとつの柱が<strong>「総合診断」</strong>です。</p>
+      <p>トラブルって、直すことより<strong>「何が起きているか分かること」</strong>のほうが難しいんですよね。総合診断を押すと、主な機能の状態をまとめて調べて、うまくいっていないところには日本語で「原因かも」「試すこと」を出します。結果はワンクリックでコピーできて、そのまま Discord に貼れば俺にも状況が伝わります。</p>
+      <p>これ、<a href="building-with-ai.html">前回</a>書いた「動いているように見えて、実は動いていない」ともつながっていて。診断が「大丈夫」と言っているのに本当は届いていない、というのがいちばんタチが悪いので、ここは今でも地道に直し続けています。v1.0.3 でも、届いていない通知を名前で出すようにしました。</p>
+
+      <p>最後に、いちばん出番がないといいなと思っているのが<strong>「セーフモード起動」</strong>です。設定が壊れてアプリが開かなくなったときに、最小の構成で立ち上げて、壊れた設定だけを初期化できます。全部消してやり直し、にはしない。せっかく作った設定を失うのって、地味に心が折れるので。</p>
+
+      <p>こうして並べると、どれも派手じゃないんですよね。配信を盛り上げる機能ではないし、使わずに済むならそれがいちばんいい。</p>
+      <p>でも、<strong>「何かあってもここを押せば大丈夫」</strong>が分かっているだけで、配信中の気持ちはだいぶ楽になる。トラブルは起きる前提で、起きたときに慌てないための準備。俺にとっては、ここがいちばん「配信者のために作った」と胸を張れる部分です。</p>
+      <p>それぞれの場所や使い方は、<a href="../guide.html#trouble-basic">使い方ページの「困ったとき」</a>にまとめています。</p>
+
+      <p>次回は、v1.0.3 で入れた「エンドロール」の話を書こうと思います。配信の最後に、来てくれた人の名前を映画みたいに流す機能です。今度は5か月空けません。たぶん。</p>
+      <p>それでは、また。</p>
+
+    </div>
+    <!-- ▲▲▲ 本文ここまで ▲▲▲ -->
+
+    <div class="a-foot">
+      <a href="../blog.html" class="back-btn">← ブログ一覧へ戻る</a>
+      <span class="share">curamar.space</span>
+    </div>
+  </article>
+</div>
+
+<footer>
+  <div class="wrap foot">
+    <a href="../index.html" class="logo"><span class="cura">cura</span><span class="mar">mar</span></a>
+    <nav class="links">
+      <a href="../blog.html">ブログ</a>
+      <a href="/sitemap.html" data-scm-open>サイトマップ</a>
+      <a href="https://www.twitch.tv/curamar" target="_blank" rel="noopener">Twitch</a>
+      <a href="https://kakuyomu.jp/users/CURAMAR" target="_blank" rel="noopener">カクヨム</a>
+      <a href="https://discord.gg/QtQcEgn9JF" target="_blank" rel="noopener">Discord</a>
+      <a href="https://x.com/curamar2525" target="_blank" rel="noopener">X</a>
+    </nav>
+    <div class="cp">© 2026 curamar</div>
+  </div>
+</footer>
+<script src="/sitemap.js" defer></script>
+</body>
+</html>

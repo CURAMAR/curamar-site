@@ -62,7 +62,11 @@
     border-bottom:1px solid var(--bg-line);padding-bottom:8px;margin-bottom:14px}
   /* align-items:flex-start が無いと、ピル（タグ無しの人）が同じ行の紹介つきカードの
      高さまで縦に引き伸ばされて大きな楕円になる。行内で高さを揃えない。 */
-  .cred-grid{display:flex;flex-wrap:wrap;align-items:flex-start;gap:12px}
+  /* 2026-12-13: 幅に合わせて列の数を変えるグリッドに（PC では 2 列・狭い窓とスマホでは 1 列）。
+     以前は 420px 固定のカードを flex で並べていて、PC でも 1 列しか入らず右半分が空いていた。
+     紹介つきカードは同じ行どうしで高さが揃う（stretch）。ピル（紹介なし）は左寄せのまま伸ばさない。 */
+  .cred-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:12px;align-items:stretch}
+  .cred-grid>.cred-card:not(.rich){justify-self:start;align-self:start}
   .cred-card{display:inline-flex;align-items:center;gap:10px;background:var(--bg-soft);
     border:1px solid var(--bg-line);border-radius:999px;padding:8px 18px 8px 8px;
     color:var(--ink);transition:border-color .2s,transform .2s;
@@ -81,14 +85,14 @@
   /* 紹介つきカードは全員同じ幅・同じ最低高さに揃える。回答は人によって長さが
      まちまち（タグ0〜7個・紹介文の長短・アイコンの有無）なので、幅を固定して
      縦に伸びる方向へ逃がすと、並べたときの見た目が破綻しない。 */
-  .cred-card.rich{align-items:flex-start;border-radius:14px;padding:14px 16px;gap:14px;
-    flex:0 1 420px;max-width:420px;min-height:132px}
+  .cred-card.rich{display:flex;align-items:flex-start;border-radius:14px;padding:14px 16px;gap:14px;
+    min-width:0;min-height:132px}
   .cred-card.rich .cred-body{display:flex;flex-direction:column;gap:8px;min-width:0;flex:1}
   /* 長い表示名・URL・英数字の連続でカードから文字がはみ出さないようにする */
   .cred-card.rich .cred-name,.cred-note,.cred-tag,.cred-link{overflow-wrap:anywhere}
   .cred-portrait{width:104px;height:104px;flex:none;border-radius:12px;object-fit:contain;
     background:linear-gradient(160deg,#182430,#0f141a);border:1px solid var(--bg-line);padding:4px}
-  @media(max-width:520px){.cred-card.rich{max-width:100%}.cred-portrait{width:84px;height:84px}}
+  @media(max-width:520px){.cred-portrait{width:84px;height:84px}}
   .cred-tags{display:flex;flex-wrap:wrap;gap:5px}
   /* 想定外に長いタグ（ゲーム名など）が来ても、折り返さず「…」で丸めて枠を守る */
   .cred-tag{font-size:10.5px;color:var(--accent-cool);border:1px solid rgba(92,200,255,.35);border-radius:999px;padding:1px 9px;

@@ -158,10 +158,10 @@
           <p style="margin:10px 0 0">開く前に、落としたファイルの「確認コード（SHA-256）」を照らし合わせられます。
           スタートボタンを右クリック →「ターミナル」（Windows 10 は「Windows PowerShell」）を開き、次の 1 行を貼って Enter を押してください（「ダウンロード」フォルダに落とした場合）。</p>
           <p style="margin:8px 0 0">インストーラー：<br><code id="dl-sha-ins-cmd" style="font-family:var(--font-mono);background:var(--bg);border:1px solid var(--bg-line);border-radius:4px;padding:2px 6px;display:inline-block;word-break:break-all">Get-FileHash "$HOME\Downloads\Ligastmir_Setup.exe" -Algorithm SHA256</code></p>
-          <p style="margin:8px 0 0"><code id="dl-sha-ins" style="font-family:var(--font-mono);background:var(--bg);border:1px solid var(--bg-line);border-radius:4px;padding:2px 6px;display:inline-block;word-break:break-all">__INSTALLER_SHA256__</code>
+          <p style="margin:8px 0 0"><code id="dl-sha-ins" style="font-family:var(--font-mono);background:var(--bg);border:1px solid var(--bg-line);border-radius:4px;padding:2px 6px;display:inline-block;word-break:break-all">af3d553672875cceeac31af43e862fc675ccf140fe48bfc31a7d25ca833a58b3</code>
           <span id="dl-sha-ins-ver" style="display:block;margin-top:4px">（v1.0.4 のインストーラー）</span></p>
           <p style="margin:8px 0 0">zip：<br><code id="dl-sha-cmd" style="font-family:var(--font-mono);background:var(--bg);border:1px solid var(--bg-line);border-radius:4px;padding:2px 6px;display:inline-block;word-break:break-all">Get-FileHash "$HOME\Downloads\Ligastmir.zip" -Algorithm SHA256</code></p>
-          <p style="margin:8px 0 0"><code id="dl-sha" style="font-family:var(--font-mono);background:var(--bg);border:1px solid var(--bg-line);border-radius:4px;padding:2px 6px;display:inline-block;word-break:break-all">__ZIP_SHA256__</code>
+          <p style="margin:8px 0 0"><code id="dl-sha" style="font-family:var(--font-mono);background:var(--bg);border:1px solid var(--bg-line);border-radius:4px;padding:2px 6px;display:inline-block;word-break:break-all">2187ffc705d09b511df477010d5c2640373b62154274c171251cdcf4baf2fe76</code>
           <span id="dl-sha-ver" style="display:block;margin-top:4px">（v1.0.4 の zip）</span></p>
           <p style="margin:8px 0 0">出てきた値が、上と同じなら本物です（大文字・小文字の違いは気にしなくて大丈夫です）。</p>
           <p style="margin:8px 0 0">アプリの「INFO → 本物の確認」に出るコードは、<strong>アプリ本体の確認コードで、上のインストーラー・zip の値とは別のもの</strong>です。アプリの方は「公式サイトと照合する」を押せば、自動で見比べます。</p>

@@ -175,9 +175,9 @@
 
     <!-- 2026-09-25: いまどこ？（配布中 → 次 → その次）。ここを見れば流れが分かる -->
     <div class="now">
-      <div class="step on"><span class="k">配布中</span><b>v1.0.3</b><span class="s">エンドロール・中の Python を新しく</span></div>
-      <div class="step next"><span class="k">次</span><b>v1.0.4</b><span class="s">エンドロールにクリップ／レイドのあと自動で終える ほか</span></div>
-      <div class="step"><span class="k">その次</span><b>v1.1.0</b><span class="s">外部ツールとつなぐ</span></div>
+      <div class="step on"><span class="k">配布中</span><b>v1.0.4</b><span class="s">レイドのあと自動で終える・クリップの動画・カウンター ほか</span></div>
+      <div class="step next"><span class="k">次</span><b>v1.1.0</b><span class="s">外部ツールとつなぐ</span></div>
+      <div class="step"><span class="k">その次</span><b>v1.0.4 のあと</b><span class="s">エンドロールの仕上げ ほか</span></div>
     </div>
 
     <div class="legend">
@@ -192,29 +192,9 @@
     <h2 class="dev">🔨 開発中 <span class="cnt">— 完成したものから次のバージョンに入ります（まだ配布していません）</span></h2>
     <div class="items">
       <div class="item">
-        <div class="t">🎬 エンドロールに Twitch クリップの動画</div>
-        <div class="d">その日の配信で作ったクリップ（盛り上がった場面）を、エンドロールの中で流せるようにします。使う人だけ、クリップを作るための許可を追加する形です。</div>
-        <div class="meta"><span class="ver">v1.0.4 予定</span></div>
-      </div>
-      <div class="item">
         <div class="t">🎞 エンドロールの仕上げ</div>
         <div class="d">OBS の画面の静止画を自動で残す、映画のような見せ方、見た目と文言のプリセット、好きなフォントファイル、配信の外で OBS に通して試す機能など。リプレイバッファの動画もここで考えます。</div>
         <div class="meta"><span class="ver">v1.0.4 のあと</span></div>
-      </div>
-      <div class="item">
-        <div class="t">🌐 翻訳の案内（はじめての人向け）</div>
-        <div class="d">翻訳を初めて使う人が、無料の翻訳の上限や「内蔵の翻訳」を迷わず使えるよう、取得から設定までを順に案内します。</div>
-        <div class="meta"><span class="ver">v1.0.4 予定</span></div>
-      </div>
-      <div class="item">
-        <div class="t">🚪 レイドのあと配信を自動で終える</div>
-        <div class="d">レイドが成立したら、決めた秒数（既定 15 秒）のあとに OBS の配信を止めます。待っている間は画面の上に「取り消す」が出ます。エンドロールが流れていたら終わるまで待ちます。録画は止めません。はじめは OFF で、使う日だけ「今日の配信で使う」を入れる形です。視聴者さんの提案から生まれました。</div>
-        <div class="meta"><span class="ver">v1.0.4 予定</span></div>
-      </div>
-      <div class="item">
-        <div class="t">🎵 BGM の音量を小さい側まで細かく</div>
-        <div class="d">音量のつまみを耳の感じ方に合わせて、小さい側ほど細かく動くようにします（今の音量はそのまま引き継ぎます）。あわせて、曲ごとの大きさのばらつきをそろえる「曲の大きさをそろえる」も入れます（はじめは OFF）。</div>
-        <div class="meta"><span class="ver">v1.0.4 予定</span></div>
       </div>
       <div class="item">
         <div class="t">🧪 テスターの声を反映する調整</div>
@@ -285,7 +265,7 @@
       </div>
     </div>
 
-    <h2 class="done">✅ 実装済み <span class="cnt">— 配布中の v1.0.3 で使えます</span></h2>
+    <h2 class="done">✅ 実装済み <span class="cnt">— 配布中の v1.0.4 で使えます</span></h2>
     <p class="donenote">使える機能を分野ごとにまとめています（押すと開きます）。設定項目の一つひとつまで知りたいときは <a href="ligastmir-features.html">全機能・設定項目一覧</a>、版ごとの変更は <a href="changelog.html">更新履歴</a> へ。</p>
     <div class="dgroups">
       <details class="dgrp">
@@ -321,7 +301,7 @@
         </ul>
       </details>
       <details class="dgrp">
-        <summary>💬 コメビュー・演出 <span class="n">16</span></summary>
+        <summary>💬 コメビュー・演出 <span class="n">17</span></summary>
         <ul>
           <li>リアクションパレット（キーワード・スタンプ・イベントで画像・効果音・絵文字）<span class="ver">v0.7.0</span></li>
           <li>常連バッジ（コメント数で進化・段数・名前・色）と名簿<span class="ver">v0.7.0</span></li>
@@ -339,10 +319,11 @@
           <li>アラートを自由に置く（ドラッグ）・出方 8 種・表示時間／連続視聴のアラート<span class="ver">v0.9.9</span></li>
           <li>消されたコメントの追従（コメビュー・弾幕・ピックアップ・読み上げ）・YouTube のスーパーチャット／メンバーの表示と読み上げ<span class="ver">v0.9.10</span></li>
           <li>演出の操作（⏭ 1 件飛ばす・⏹ 全部消す・↩ 戻す）・順番待ちが多いときは短く・ギフトのサブスクを贈った人の 1 件にまとめる・看板テロップのパターンと自動の切り替え・横に流す・{時刻} などの言葉<span class="ver">v1.0.2</span></li>
+          <li>🎲 チャネポのランダム再生とおみくじ型・🧮 カウンター（デス数や企画の数を OBS とパネルに）<span class="ver">v1.0.4</span></li>
         </ul>
       </details>
       <details class="dgrp">
-        <summary>🎬 配信・OBS <span class="n">11</span></summary>
+        <summary>🎬 配信・OBS <span class="n">12</span></summary>
         <ul>
           <li>OBS連携（シーン切替・配信開始/停止）・同伴起動・配信タイトル/カテゴリ/サムネイルの変更（タイトルは Twitch / YouTube 両方へ一度に）<span class="ver">v0.7.0</span></li>
           <li>「同伴機能」ページ（VOICEVOX・棒読みちゃん・わんコメ・OBS を一緒に起動）<span class="ver">v0.7.2</span></li>
@@ -355,6 +336,7 @@
           <li>視聴者数の見た目（背景の画像の大きさ・背景とアイコンの不透明度・Twitch のアイコンを付けたら「Twitch」の文字を消せる）<span class="ver">v1.0.1</span></li>
           <li>🎬 リハーサル（本番と同じ入口に練習の配信を流して、コメント・アラート・チャネポ・字幕が本番で出るかを配信の前に確かめる）<span class="ver">v1.0.2</span></li>
           <li>🎞 エンドロール（今日来てくれた人の名前を流す・見出しごとに名前／人数だけ／出さない・背景の画像やループ動画・ED 用の曲に合わせる・滑り込み・その日の Twitch クリップのサムネイル）<span class="ver">v1.0.3</span></li>
+          <li>🚪 レイドのあと配信を自動で終える（「取り消す」・エンドロールを待つ・録画は止めない）・🎞 エンドロールで Twitch クリップの動画とクリップの置き場所・🎬 いまの場面をクリップにする・同時配信の配信情報をまとめて反映（説明・カテゴリ・タグ・サムネイル）・BGM の音量を小さい側まで細かく・曲の大きさをそろえる<span class="ver">v1.0.4</span></li>
         </ul>
       </details>
       <details class="dgrp">
@@ -375,7 +357,7 @@
         </ul>
       </details>
       <details class="dgrp">
-        <summary>🎨 画面・使いやすさ <span class="n">8</span></summary>
+        <summary>🎨 画面・使いやすさ <span class="n">9</span></summary>
         <ul>
           <li>ダッシュボードの構成の書き出し・取り込み<span class="ver">v0.8.0</span></li>
           <li>アプリの配色（テーマ7種＋好きな色）<span class="ver">v0.9.0</span></li>
@@ -385,6 +367,7 @@
           <li>素材倉庫（画像・音・動画を本物のフォルダで整理・選ぶ窓でも絞り込み）<span class="ver">v0.9.9</span></li>
           <li>操作画面の全ページの見た目をそろえた（①②③ の段・プレビューは節の上に貼りつく・↗ 関係する設定）・ダッシュボードの 🎵 BGM 操作盤と 🪧 看板テロップ<span class="ver">v1.0.2</span></li>
           <li>ページを移ったら頭から表示・翻訳が止まったら「内蔵の翻訳」へ案内・「Twitch のみ」なら YouTube の認証エラーを出さない<span class="ver">v1.0.3</span></li>
+          <li>ダッシュボードのパネルの ⚙ から設定へ・字幕翻訳を ON にした人に内蔵の翻訳の準備を案内・設定を探すで出てこなかった項目を出るように<span class="ver">v1.0.4</span></li>
         </ul>
       </details>
     </div>

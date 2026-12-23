@@ -44,7 +44,8 @@
       key: "site",
       items: [
         { t: "トップ", d: "配信 / SF小説 / ツール開発", href: "/index.html" },
-        { t: "curamar について", d: "プロフィール・3つの世界", href: "/about.html" },
+        { t: "curamar について", d: "どんな人か・3つの世界", href: "/about.html" },
+        { t: "プロフィール", d: "ゲーム経歴・やってきたこと", href: "/profile.html" },
         { t: "名前の由来", d: "curamar・Ligastmir・Afinastmir", href: "/names.html" },
         { t: "配信", d: "Twitch・Dead by Daylight", href: "/streaming.html" },
         { t: "SF小説", d: "アンチ・エントロピア（カクヨム）", href: "/novel.html" },

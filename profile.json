@@ -1,0 +1,25 @@
+{
+  "_書き方": "このファイルを直すだけで profile.html に出ます。games の group は main（よく配信）/ stream（配信で遊んだ）/ past（配信以外で遊んだ）。period・note・url は無ければ書かなくてよい。空の区分は画面に出ません。artists は本人が了承した名前とリンクだけ。",
+  "updated": "2026-12-24",
+  "games": [
+    { "title": "Dead by Daylight", "group": "main", "note": "キラー専・アーティストメイン。カラスダウン最高で世界 4 位。" },
+    { "title": "Escape from Tarkov", "group": "main" },
+    { "title": "7 Days to Die", "group": "main" },
+    { "title": "Gray Zone Warfare", "group": "main", "period": "2026年" },
+    { "title": "Dumpster Gang", "group": "stream", "period": "2026年12月" },
+    { "title": "Terrible Lizards", "group": "stream", "period": "2026年11月" },
+    { "title": "Apex Legends", "group": "stream", "period": "2021年", "note": "ゴールド昇格の瞬間が動画に残っています。" },
+    { "title": "Among Us", "group": "stream", "period": "2021年", "note": "コラボに参加。" },
+    { "title": "Timberman", "group": "stream", "period": "2021年" }
+  ],
+  "history": [
+    { "when": "昔", "text": "ニコニコ動画で配信をしたり、動画を上げたりしていました。", "url": "posts/why-i-built-ligastmir.html", "label": "ブログ第1話" },
+    { "when": "2021年", "text": "Twitch で Apex Legends や Among Us、Timberman などを配信。" },
+    { "when": "2023年8月", "text": "Dead by Daylight の配信者企画に参加。" },
+    { "when": "2026年6月", "text": "自分の配信のために作っていたツールを「StreamCore」から「Ligastmir」に改名し、v0.6.0 から新しい名前で配布。", "url": "names.html", "label": "名前の由来" },
+    { "when": "2026年6月", "text": "SF小説「アンチ・エントロピア」をカクヨムで毎日更新（8月に区切りのいいところまで公開して、充電期間へ）。", "url": "novel.html", "label": "小説について" },
+    { "when": "2026年10月", "text": "Ligastmir v1.0.0 を公開。インストーラーで入れられるようになりました。", "url": "ligastmir.html", "label": "Ligastmir を見る" },
+    { "when": "2026年11月", "text": "Twitch のフォロワーが 500 人を超えました。ありがとうございます。" }
+  ],
+  "artists": []
+}

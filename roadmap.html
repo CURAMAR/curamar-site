@@ -160,7 +160,7 @@
   <article>
     <span class="doc-eyebrow">ROADMAP</span>
     <h1>Ligastmir <span class="hl">進化マップ</span></h1>
-    <div class="updated">🕒 最終更新: 2026-12-24</div>
+    <div class="updated">🕒 最終更新: 2026-12-26</div>
 
     <div class="disclaimer">
       このページは、Ligastmir の<strong>今後の構想</strong>を共有するためのものです。
@@ -175,10 +175,9 @@
 
     <!-- 2026-09-25: いまどこ？（配布中 → 次 → その次）。ここを見れば流れが分かる -->
     <div class="now">
-      <div class="step on"><span class="k">配布中</span><b>v1.0.4</b><span class="s">レイドのあと自動で終える・クリップの動画・カウンター ほか</span></div>
-      <div class="step next"><span class="k">次</span><b>v1.0.5</b><span class="s">カウンターで企画を組む・配信の準備を短く</span></div>
-      <div class="step"><span class="k">その次</span><b>v1.0.6</b><span class="s">エンドロールの仕上げ・リハーサルを広げる</span></div>
-      <div class="step"><span class="k">そのあと</span><b>v1.1.0</b><span class="s">外部ツールとつなぐ</span></div>
+      <div class="step on"><span class="k">配布中</span><b>v1.0.5</b><span class="s">見どころのしおり・カウンターで企画を組む・説明文のひな形</span></div>
+      <div class="step next"><span class="k">次</span><b>v1.0.6</b><span class="s">エンドロールの仕上げ・リハーサルを広げる</span></div>
+      <div class="step"><span class="k">その次</span><b>v1.1.0</b><span class="s">外部ツールとつなぐ</span></div>
     </div>
 
     <div class="legend">
@@ -192,21 +191,6 @@
 
     <h2 class="dev">🔨 開発中 <span class="cnt">— 作る順番が決まっているもの。完成したものから次のバージョンに入ります（まだ配布していません）</span></h2>
     <div class="items">
-      <div class="item">
-        <div class="t">🧮 カウンターで企画を自由に組む</div>
-        <div class="d">マッチの結果などを入れる<strong>入力フォーム</strong>と、「この欄がこうなら何点足す」という<strong>点数の決まり</strong>を、画面の表で組めるようにします。＋1／−1 はホットキーやモデレーターのチャットコマンドでも押せるようにします。対戦ゲームの勝敗やキル数、逃げる側・追う側の結果など、選んですぐ使える<strong>テンプレート</strong>も増やします。</div>
-        <div class="meta"><span class="ver">v1.0.5 予定</span></div>
-      </div>
-      <div class="item">
-        <div class="t">📝 YouTube の説明文のひな形</div>
-        <div class="d">いつも書く説明文を保存しておき、ワンタッチで入れられるようにします。毎回コピーして貼る手間と、書き忘れを減らすためのものです。</div>
-        <div class="meta"><span class="ver">v1.0.5 予定</span></div>
-      </div>
-      <div class="item">
-        <div class="t">🔖 見どころのしおり</div>
-        <div class="d">配信中にボタンやチャットコマンドで、Twitch の録画に印（ストリームマーカー）を付けます。配信のあとに「時刻と理由」の一覧で見られるので、切り抜きや振り返りの場面探しが楽になります。</div>
-        <div class="meta"><span class="ver">v1.0.5 予定</span></div>
-      </div>
       <div class="item">
         <div class="t">🎞 エンドロールの仕上げ</div>
         <div class="d">OBS の画面の静止画を残してエンドロールに載せる、映画のような見せ方、見た目と文言のプリセット、好きなフォントファイル、視聴者が自分の名前を外せるコマンド、配信の外で OBS に通して試す機能などです。</div>
@@ -326,11 +310,11 @@
       </div>
     </div>
 
-    <h2 class="done">✅ 実装済み <span class="cnt">— 配布中の v1.0.4 で使えます</span></h2>
+    <h2 class="done">✅ 実装済み <span class="cnt">— 配布中の v1.0.5 で使えます</span></h2>
     <p class="donenote">使える機能を分野ごとにまとめています（押すと開きます）。設定項目の一つひとつまで知りたいときは <a href="ligastmir-features.html">全機能・設定項目一覧</a>、版ごとの変更は <a href="changelog.html">更新履歴</a> へ。</p>
     <div class="dgroups">
       <details class="dgrp">
-        <summary>🎤 字幕・翻訳 <span class="n">14</span></summary>
+        <summary>🎤 字幕・翻訳 <span class="n">15</span></summary>
         <ul>
           <li>話した内容を OBS に字幕表示（フォント5種・表示位置・最大行数・翻訳字幕の別配置）<span class="ver">v0.7.0</span></li>
           <li>海外コメントを日本語に翻訳して2段表示＋読み上げ／自分の字幕に翻訳を重ねる<span class="ver">v0.7.0</span></li>
@@ -346,6 +330,7 @@
           <li>内蔵の翻訳（Chrome／Edge の機能で PC の中で訳す・文字数の上限なし）と翻訳エンジンごとの上限の表<span class="ver">v0.9.11</span></li>
           <li>字幕の帯（背景・半透明も）・「内蔵の翻訳を使う」を ON にしたら内蔵の翻訳がいちばん先に（認識も最初から裏のブラウザで）<span class="ver">v1.0.1</span></li>
           <li>字幕の翻訳であいづち・短い文を訳さない・翻訳の待ち方（速さ優先／バランス／正確さ優先）<span class="ver">v1.0.2</span></li>
+          <li>NG ワードを含むコメントは訳さない・前の文の翻訳の失敗で、いまの訳が消える不具合の修正<span class="ver">v1.0.5</span></li>
         </ul>
       </details>
       <details class="dgrp">
@@ -362,7 +347,7 @@
         </ul>
       </details>
       <details class="dgrp">
-        <summary>💬 コメビュー・演出 <span class="n">17</span></summary>
+        <summary>💬 コメビュー・演出 <span class="n">18</span></summary>
         <ul>
           <li>リアクションパレット（キーワード・スタンプ・イベントで画像・効果音・絵文字）<span class="ver">v0.7.0</span></li>
           <li>常連バッジ（コメント数で進化・段数・名前・色）と名簿<span class="ver">v0.7.0</span></li>
@@ -381,10 +366,11 @@
           <li>消されたコメントの追従（コメビュー・弾幕・ピックアップ・読み上げ）・YouTube のスーパーチャット／メンバーの表示と読み上げ<span class="ver">v0.9.10</span></li>
           <li>演出の操作（⏭ 1 件飛ばす・⏹ 全部消す・↩ 戻す）・順番待ちが多いときは短く・ギフトのサブスクを贈った人の 1 件にまとめる・看板テロップのパターンと自動の切り替え・横に流す・{時刻} などの言葉<span class="ver">v1.0.2</span></li>
           <li>🎲 チャネポのランダム再生とおみくじ型・🧮 カウンター（デス数や企画の数を OBS とパネルに）<span class="ver">v1.0.4</span></li>
+          <li>🧮 カウンターで企画を組む（入力フォームと点数の決まり・チャットコマンド・ホットキー・見本 8 つ）<span class="ver">v1.0.5</span></li>
         </ul>
       </details>
       <details class="dgrp">
-        <summary>🎬 配信・OBS <span class="n">12</span></summary>
+        <summary>🎬 配信・OBS <span class="n">14</span></summary>
         <ul>
           <li>OBS連携（シーン切替・配信開始/停止）・同伴起動・配信タイトル/カテゴリ/サムネイルの変更（タイトルは Twitch / YouTube 両方へ一度に）<span class="ver">v0.7.0</span></li>
           <li>「同伴機能」ページ（VOICEVOX・棒読みちゃん・わんコメ・OBS を一緒に起動）<span class="ver">v0.7.2</span></li>
@@ -398,10 +384,12 @@
           <li>🎬 リハーサル（本番と同じ入口に練習の配信を流して、コメント・アラート・チャネポ・字幕が本番で出るかを配信の前に確かめる）<span class="ver">v1.0.2</span></li>
           <li>🎞 エンドロール（今日来てくれた人の名前を流す・見出しごとに名前／人数だけ／出さない・背景の画像やループ動画・ED 用の曲に合わせる・滑り込み・その日の Twitch クリップのサムネイル）<span class="ver">v1.0.3</span></li>
           <li>🚪 レイドのあと配信を自動で終える（「取り消す」・エンドロールを待つ・録画は止めない）・🎞 エンドロールで Twitch クリップの動画とクリップの置き場所・🎬 いまの場面をクリップにする・同時配信の配信情報をまとめて反映（説明・カテゴリ・タグ・サムネイル）・BGM の音量を小さい側まで細かく・曲の大きさをそろえる<span class="ver">v1.0.4</span></li>
+          <li>🔖 見どころのしおり（配信中の場面に印・録画のその場面を開く・!しおり）・📄 YouTube の説明文のひな形<span class="ver">v1.0.5</span></li>
+          <li>回線が一瞬切れても「配信終了」にしない・YouTube の「ライブ開始待ち」が途中で終わる不具合の修正<span class="ver">v1.0.5</span></li>
         </ul>
       </details>
       <details class="dgrp">
-        <summary>🛟 安心・安全 <span class="n">12</span></summary>
+        <summary>🛟 安心・安全 <span class="n">13</span></summary>
         <ul>
           <li>「本物の確認」と起動時の自己チェック<span class="ver">v0.7.0</span></li>
           <li>セーフティ（軽い停止・外部一括切断・軽量モード）<span class="ver">v0.8.0</span></li>
@@ -415,6 +403,7 @@
           <li>インストーラー版へ引き継いだあと前の版の画面が開く不具合の修正・前の zip 版のショートカットを引き継ぎの窓からごみ箱へ<span class="ver">v1.0.1</span></li>
           <li>本番のチャネポの演出が黙って出ない不具合・閉じた直後に落ちる不具合の修正・軽量モードで字幕も止まることを表示・VOICEVOX 0.26／わんコメ 9.1 などへの対応<span class="ver">v1.0.2</span></li>
           <li>中の Python を 3.13 に・通信の部品（websockets）を 17.4 に・YouTube のつなぎ直しで切れていた間のスパチャのアラートが出ない不具合の修正・総合診断が届いていない通知を名前で出す<span class="ver">v1.0.3</span></li>
+          <li>総点検の修正（設定が初期値に戻る・書けなかったのに「保存しました」と出る・認証の結果ページの安全 ほか）・控えを取れないときは入れ替えや修復を中止・自動の投稿の失敗をログに<span class="ver">v1.0.5</span></li>
         </ul>
       </details>
       <details class="dgrp">

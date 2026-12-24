@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 350" width="780" height="350" font-family="'Hiragino Kaku Gothic ProN','Noto Sans JP','Yu Gothic',sans-serif" role="img" aria-labelledby="fmsTitle fmsDesc">
 <title id="fmsTitle">音声認識字幕の相関図</title>
-<desc id="fmsDesc">マイクだけあれば、自分の声をリアルタイムで字幕にできる（コメント接続は不要）。付随機能として表示位置・最大行数・縁取り、フォント5種と色、表示時間や日本語行のオンオフがあり、翻訳と組み合わせると英訳の2段表示・翻訳字幕だけ別の場所への配置・DeepLキーでの高品質化まで広がる。</desc>
+<desc id="fmsDesc">マイクだけあれば、自分の声をリアルタイムで字幕にできる（コメント接続は不要）。付随機能として表示位置・最大行数・縁取り、フォント5種と色、表示時間や日本語行のオンオフがあり、翻訳と組み合わせると訳の表示（最大3言語）・翻訳字幕だけ別の場所への配置・DeepLキーでの高品質化まで広がる。</desc>
 <defs>
 <marker id="ahs" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0,0 L6,3 L0,6 Z" fill="#4a5a68"/></marker>
 </defs>
@@ -42,8 +42,8 @@
 
 <g font-size="12" fill="#e8edf2">
 <rect x="36" y="242" width="232" height="56" rx="8" fill="#120f18" stroke="#332a42"/>
-<text x="50" y="264" font-weight="700">英訳を2段で表示</text>
-<text x="50" y="283" fill="#8a97a5" font-size="10">日本語字幕の下に英語を自動で</text>
+<text x="50" y="264" font-weight="700">訳を最大3言語で表示</text>
+<text x="50" y="283" fill="#8a97a5" font-size="10">日本語字幕の下に、選んだ言語で</text>
 <rect x="278" y="242" width="232" height="56" rx="8" fill="#120f18" stroke="#332a42"/>
 <text x="292" y="264" font-weight="700">翻訳字幕だけ別の場所へ</text>
 <text x="292" y="283" fill="#8a97a5" font-size="10">ゲーム画面やワイプを避けて配置</text>

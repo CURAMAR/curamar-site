@@ -159,6 +159,8 @@
         <li><a href="#reaction">⑦-2 リアクション演出</a></li>
         <li><a href="#look">⑦-3 配色・プリセット・看板</a></li>
         <li><a href="#advanced-actions">⑦-4 上級者アクション</a></li>
+        <li><a href="#endroll">⑦-5 エンドロール</a></li>
+        <li><a href="#rehearsal">⑦-6 リハーサル</a></li>
         <li><a href="#trouble-basic">⑧ 困ったとき（基本）</a></li>
       </ul>
     </div>
@@ -173,8 +175,8 @@
 
     <figure class="gvid">
       <video src="assets/video/structure.mp4" poster="assets/video/structure-poster.jpg" autoplay loop muted playsinline preload="metadata"
-             aria-label="Ligastmir の機能構造アニメーション。コメント・視聴者アクション・マイクの声をまとめ、字幕・翻訳・読み上げ・コメビュー・演出・セーフティに分けて出力する様子。"></video>
-      <figcaption><strong>全体像</strong> — コメント・視聴者アクション・声を Ligastmir がまとめ、字幕 / 翻訳 / 読み上げ / コメビュー / 演出 / セーフティ へ。<strong>使いたい機能だけ</strong>ONにすればOKです。</figcaption>
+             aria-label="Ligastmir の機能構造アニメーション。コメント・視聴者アクション・マイクの声をまとめ、字幕・翻訳・読み上げ・コメビュー・演出・エンドロール・カウンター・セーフティに分けて出力する様子。"></video>
+      <figcaption><strong>全体像</strong> — コメント・視聴者アクション・声を Ligastmir がまとめ、字幕 / 翻訳 / 読み上げ / コメビュー / 演出 / エンドロール / セーフティ へ。<strong>使いたい機能だけ</strong>ONにすればOKです。</figcaption>
     </figure>
 
 
@@ -204,7 +206,7 @@
     <div class="url-row"><b>アラート</b><code>http://127.0.0.1:8766/alert_overlay.html</code><span class="sz">1920×1080</span></div>
     <div class="url-row"><b>弾幕</b><code>http://127.0.0.1:8766/danmaku_overlay.html</code><span class="sz">1920×1080</span></div>
     <div class="url-row"><b>エモート</b><code>http://127.0.0.1:8766/emote_float_overlay.html</code><span class="sz">1920×1080</span></div>
-    <p class="muted" style="font-size:13px">ほかに<strong>コメントピックアップ</strong>・<strong>看板テロップ</strong>（どちらも 1920×1080）・<strong>視聴者数</strong>（800×200）もあります。URL はアプリの「ブラウザソース」ページでコピーできます。</p>
+    <p class="muted" style="font-size:13px">ほかに<strong>コメントピックアップ</strong>・<strong>看板テロップ</strong>（どちらも 1920×1080）・<strong>視聴者数</strong>（800×200）・<strong>エンドロール</strong>（1920×1080）もあります。URL はアプリの「ブラウザソース」ページでコピーできます。<strong>カウンター</strong>だけは企画ごとに URL が違うので、「カウンター」のページでコピーします（1920×1080）。</p>
     <p class="muted" style="font-size:13px">※ <strong>弾幕</strong>（コメントが画面を横切る）と<strong>エモートフロート</strong>（スタンプが浮遊）は任意です。使いたいものだけ追加してください（追加しなければ表示も負荷もありません）。</p>
     <div class="safe"><strong>重要：</strong> ブラウザソースのプロパティで<strong>「非アクティブ時にソースをシャットダウンする」のチェックを必ず外して</strong>ください。<span class="muted">（入っていると映像が止まります）</span></div>
     <div class="warn-box"><strong>💡 追加した直後や配信開始時にソースが真っ白なとき：</strong> Ligastmir が起動する<strong>前</strong>に OBS がソースを読み込むと、その回だけ空ページのままになることがあります（管理者権限の話と同じく OBS 側の挙動で、ツールの不具合ではありません）。<strong>Ligastmir を先に起動</strong>してから OBS を開くか、真っ白なソースを<strong>右クリック →「更新」（キャッシュを更新）</strong>すると表示されます。ツールは古い表示をキャッシュしないので、一度正しく表示されれば以降は最新のままです。</div>
@@ -288,6 +290,7 @@
       <li><strong>コメビューの見た目：</strong> 文字サイズ・色・不透明度・表示件数や「ずっと表示」は<span class="pill">🖥 ブラウザソース</span>ページでまとめて調整できます（③参照）。</li>
       <li><strong>表示するプラットフォームの切替：</strong> コメビュー・弾幕・エモートに出すコメントを「<strong>両方／Twitchのみ／YouTubeのみ</strong>」で選べます（コメビュー見た目設定）。同時配信で結合したコメントを画面に出す扱いは各社のルールが関わるため、必要に応じて分けられます。<strong>リアクション（キーワードで出る演出）と <code>!emote</code> にも効きます</strong>（v0.9.10〜・ピックアップは自分で選ぶものなので対象外）。<span class="muted">※<strong>画面表示だけ</strong>の切替で、読み上げ・ログには影響しません。</span></li>
       <li><strong>🖥 内蔵の翻訳（v0.9.11〜）：</strong> Chrome／Edge の翻訳の機能で<strong>PC の中で訳します</strong>（上限なし・訳す文を外へ送らない・既定は OFF）。<span class="pill">音声・コメント</span>の翻訳エンジン設定で ON にし、最初に字幕を止めて、言語ごとに 1 回「取得する」を押します。字幕を ON にしているあいだ使えます（v1.0.1 からは「音声認識の動かし方」が「自動」のままで裏のブラウザで動きます。v1.0.0 では「最初から裏のブラウザで」に）。→ <a href="feature-translate.html#builtin">準備のしかた</a>／<a href="feature-translate.html#limits">翻訳の上限（文字数で数えるもの・上限なし）</a></li>
+      <li><strong>🧭 内蔵の翻訳の準備の案内（v1.0.4〜）：</strong> 字幕の翻訳を ON にしたとき、内蔵の翻訳がまだ使えない人にだけ準備の手順が出ます。要る言語を全部取得すると、自動で ON になります（「今はしない」「もう出さない」も選べます）。</li>
       <li><strong>🌏 日本語コメントを海外向けに訳す（v0.9.3〜）：</strong> 日本語のコメントに、選んだ言語の訳を添えて<strong>コメビューに出せます</strong>（表示だけ・チャットには投稿しません）。海外の視聴者にも流れが伝わります。</li>
       <li><strong>🗣 日本語コメントはすぐ読む（v0.9.8〜）：</strong> 「日本語コメントを海外向けに訳す」を ON にしていても、日本語のコメントは<strong>訳を待たずに</strong>読み上げます。訳が付いてから読ませたいときは<span class="pill">音声・コメント</span>→「💬 コメント関連」の「日本語コメントは訳を待たずに読む」を OFF に。</li>
     </ul>
@@ -299,13 +302,17 @@
         <strong>スーパーチャット・スーパーステッカー・メンバー継続（お祝いのひとこと）</strong>もコメント欄に札つきで出て、金額も読み上げます。<strong>メンバー加入・メンバーシップのギフト・Jewels</strong>はアラートで出ます（「YouTube のスパチャ・メンバーもアラートに出す」を ON にしたときだけ・既定は出さない＝そのときは操作画面のログに 1 行・v0.9.10〜）。
         <span class="muted">キーの 1 日の上限（10,000）で、コメントを取れるのは 1 日およそ 15 時間の配信までです。止まったときはログに理由が出ます（枠は毎日 16 時〈冬は 17 時〉に戻ります）。</span></li>
       <li><strong>配信タイトル・カテゴリの変更（Twitch / YouTube）：</strong> <span class="pill">配信</span>ページからツールを離れずにTwitch は<strong>タイトル・カテゴリ（ゲーム）・タグ</strong>、YouTube は<strong>タイトル・説明・サムネイル</strong>を書き換えられます。<strong>配信タイトル</strong>は Twitch と YouTube の<strong>両方に一度で反映</strong>するボタンもあります（片方だけ接続している時は、その配信だけに反映）。<span class="muted">※Twitch は初回に「タイトル変更の権限」を追加で認証、YouTube は Google 認証（デスクトップ用）が必要です。ページ内の手順に従ってください。</span></li>
+      <li><strong>🔁 同時配信の配信情報をまとめて反映（v1.0.4〜）：</strong> 同じページの「両方へ反映」のカードで、タイトルに加えて <strong>YouTube の説明・カテゴリ・タグ・サムネイル</strong>、<strong>Twitch のカテゴリ・タグ</strong>も一度に送れます。送るのは<strong>チェックした項目だけ</strong>で、反映のあと両方を読み直して項目ごとに ✓／△／✗ が出ます。</li>
       <li><strong>🏷 Twitch のタグ（v0.9.8〜）：</strong> <span class="pill">配信</span>ページの配信情報で、<strong>「現在の情報を取得」</strong>で読み込んでからタグを足す・消す（最大 10 個）。最近使った組も呼び出せます。</li>
       <li><strong>OBS操作（シーン切替・配信開始/停止）：</strong> OBSの<strong>「ツール → WebSocketサーバー設定」</strong>で「WebSocketサーバーを有効にする」を ON → 同じ画面の「<strong>接続情報を表示</strong>」に出る<strong>サーバーパスワード</strong>を、<span class="pill">OBS連携</span>ページの「WebSocket のパスワード」に貼って接続。<span class="muted">OBS は最初から「認証を有効にする」が ON です（[認証無効] と出るならパスワードは空欄）。同じパソコンの OBS なら、IP（127.0.0.1）とポート（4455）はそのまま。IP をパスワードの欄に入れる必要はありません。</span></li>
+      <li><strong>🚪 レイドのあと配信を自動で終える（v1.0.4〜）：</strong> <span class="pill">OBS連携</span>ページの「🚪 レイドのあと自動で終える」を ON にすると、自分が出したレイドが成立したあと、待ち時間（既定 15 秒）をおいて OBS の配信を止めます（<strong>既定は OFF</strong>）。待っている間は画面の上の「取り消す」か <strong>Esc</strong> で止められます。<span class="muted">エンドロールが流れていたら終わるまで待ちます。録画は止めません。</span></li>
       <li><strong>OBSを一緒に起動する：</strong> Ligastmir の起動時に<strong>OBSも自動で立ち上げる</strong>設定ができます（<span class="pill">詳細設定 → 同伴機能</span>ページ・任意）。OBSの実行ファイルの場所を一度指定しておくだけ。<span class="muted">配信中は誤操作防止のため終了させない安全策付き。閉じる時に一緒に終了させるかも選べます。接続・シーン切替は<span class="pill">OBS連携</span>ページです。</span></li>
       <li><strong>📌 コメントピックアップ：</strong> ダッシュボードの「<strong>コメントピックアップ</strong>」ウィジェットで、気になったコメントを<strong>検索</strong>して、選んだ1件を OBS に<strong>質問カード</strong>として大きく表示できます（原文＋翻訳を併記・配信終了で自動的に消えます）。「さっきの質問をもう一度出したい」に。<span class="muted">直近コメントはメモリにだけ一時保持し、ファイルには保存しません。</span></li>
+      <li><strong>⚙ パネルから設定へ（v1.0.4〜）：</strong> ダッシュボードのパネルの見出しにある <strong>⚙</strong> を押すと、そのパネルの設定（見た目・位置・OBS に貼る URL など）の場所へ飛びます。</li>
       <li><strong>📚 辞書・構成の共有：</strong> 読み上げ辞書（用語や名前の読み）を配信者どうしで<strong>ファイルで受け渡し</strong>できます（<span class="pill">音声・コメント</span>の「辞書パック」）。ダッシュボードの<strong>構成（レイアウト）</strong>も書き出し・取り込みで共有できます。<span class="muted">辞書パックに入るのは辞書と NG ワードだけで、NG ユーザー（視聴者名）やキー類は入りません。ただ、辞書に視聴者の名前の読みを入れているときはそれも入るので、渡す前に中身を確かめてください。</span></li>
       <li><strong>🎵 BGM 再生（v0.9.0〜）：</strong> 取り込んだ音源を<span class="pill">BGM</span>ページから再生できます。<strong>読み上げ中は自動で音量を下げます</strong>（下げ幅は調整可・上げ下げもなめらか）。くり返し／シャッフル／前回の曲の復元つき。<span class="muted">音は「パソコンの音」として出るので、OBSで<strong>「デスクトップ音声」を取り込んでいれば</strong>配信に乗ります。音源はツールに同梱していません（権利はお使いになる方の責任です）。</span></li>
       <li><strong>🎵 BGM の流すフォルダ（v0.9.9〜）：</strong> 素材倉庫でフォルダを作ると、<span class="pill">BGM</span>に「📁 流すフォルダ」が出て、<strong>そのフォルダの曲だけ</strong>を流せます。</li>
+      <li><strong>🎚 曲の大きさをそろえる（v1.0.4〜）：</strong> <span class="pill">BGM</span>で ON にすると、大きい曲だけ下げて<strong>曲ごとの音の大きさの差をそろえます</strong>（既定は OFF）。音量のつまみも、小さい側を細かく選べるようになりました。</li>
       <li><strong>🤖 Botのコメントを消す（v0.9.0〜）：</strong> <span class="pill">音声・コメント</span>ページの「読み上げスキップユーザー」に Bot 名を入れておくと読み上げをスキップしますが、<strong>「このリストのユーザーをコメントビュー・弾幕にも表示しない」</strong>をONにすると<strong>画面からも消せます</strong>。名簿は共用なので<strong>登録は1か所だけ</strong>。「🤖 主要 bot をプリセット追加」ボタンで代表的なBotをまとめて入れられます。<span class="muted">弾幕は投稿者名・アイコンを消して<strong>本文だけ流す</strong>こともできます。</span></li>
       <li><strong>🌐 翻訳字幕の言語（v0.9.0〜）：</strong> 自分の字幕の<strong>翻訳先を12言語から選べます</strong>（English／中文（简体・繁體）／한국어／Русский／Español／Français／Deutsch／Português／Italiano／Tiếng Việt／Bahasa Indonesia）。<span class="muted">これまでは英語固定でした。</span></li>
     </ul>
@@ -357,6 +364,7 @@
       <li><strong>出す演出：</strong> アラート演出（画像＋効果音）／絵文字を画面に舞わせる、を割り当て。着せ替えと同じ素材のしくみを使います。</li>
       <li><strong>連打対策：</strong> 各リアクションの<strong>クールダウン</strong>（連続で出さない待ち時間）と、全体の<strong>最小間隔</strong>を設定でき、荒れた時の出しすぎを防げます。</li>
       <li><strong>🪙 チャンネルポイント報酬ごとの演出（v0.9.8〜）：</strong> 左メニューの「チャネポ」で、報酬ごとに画像・音を割り当て、<strong>OBS のシーンを切り替えて N 秒後に戻す</strong>・<strong>読み上げる</strong>・<strong>チャットに返信する</strong>も付けられます（どれも既定は OFF・▶ テストではチャットに投稿しません）。辞書の教育／忘却・使われた回数も同じページです。</li>
+      <li><strong>🎲 チャネポのランダム再生とおみくじ型（v1.0.4〜）：</strong> 1 つの報酬に効果音や画像を 2 つ以上入れると、交換のたびに「<strong>出やすさ</strong>」で 1 つを選びます。「<strong>結果の組で選ぶ（おみくじ型）</strong>」にすると、「大吉＝画像と音」「ハズレ＝何も出さない」のように名前・画像・音の組から選べます。結果の名前は <code>{result}</code> で返信や読み上げに入ります。→ <a href="feature-reaction.html#omikuji">画面で見る</a></li>
     </ul>
     <div class="note">「▶ テスト」ボタンでOBSの見え方をその場で確認できます。<strong>何も設定しなければ演出は一切出ません</strong>（動作も軽いまま）。使いたい人だけ足していく方式です。</div>
     <ul style="margin-top:10px">
@@ -382,8 +390,35 @@
       <li><strong>② がっつり歌唱：</strong> VOICEVOX の<strong>本物の歌う機能</strong>を使うので、伸ばしてもかすれません。<strong>「ソング」の声が VOICEVOX に入っている場合のみ</strong>使えます（一覧に自動で出ます。「ハミング」の声は歌詞を付けて歌えないので出ません）。</li>
       <li><strong>③ 正規表現の読み替え：</strong> パターンで読み上げをまとめて変換します（例: <code>ｗｗ+</code> → <code>わらわら</code>）。書式を間違えた行は自動でスキップします。<span class="muted">わからなければ通常の読み上げ辞書で十分です。</span></li>
       <li>①②とも <strong>WAVで書き出し</strong>でき、書き出した音は<strong>リアクション／アラート／チャネポの「🎵 効果音...」からそのまま選べます</strong>。</li>
+      <li><strong>🧮 カウンター（v1.0.4〜）：</strong> デス数・キル数や、フォロー・サブスクなどで増える<strong>企画の数</strong>を数えて、OBS の画面とダッシュボードのパネルに出します。左メニューの<span class="pill">カウンター</span>で見本から作り、ページにある URL を OBS のブラウザソース（1920×1080）に貼ります。押し間違いは<strong>取り消し</strong>できます。</li>
     </ul>
     <div class="safe"><strong>曲は同梱していません。</strong>既存曲のメロディには著作権があるためです。「楽器はツール、楽譜は使う方が用意する」とお考えください。</div>
+
+    <h2 id="endroll">⑦-5 配信の最後にエンドロールを流す</h2>
+    <p><span class="muted">v1.0.3〜。</span>その日に<strong>フォロー・サブスク・ギフト・レイド・Bits・チャネポ・コメント</strong>をしてくれた人の名前を、映画のように流します。</p>
+    <figure class="gvid">
+      <video src="assets/clips/endroll.mp4" poster="assets/clips/endroll-poster.webp" autoplay loop muted playsinline preload="none"
+             aria-label="エンドロールが流れる様子。フォロー・サブスク・レイドなどで来てくれた人の名前が下から上へ流れ、最後に「ご視聴ありがとうございました！」と出る"></video>
+      <figcaption><strong>エンドロールの例</strong> — 名前は見本です。動画では短く縮めています。</figcaption>
+    </figure>
+    <ol>
+      <li><span class="pill">ブラウザソース</span>ページでエンドロールの URL をコピーし、OBS のブラウザソース（1920×1080）に貼ります。</li>
+      <li>左メニューの<span class="pill">エンドロール</span>で、見出し・文言・背景を決めます。見出しごとに「名前を出す／人数だけ／出さない」を選べます。プレビューで見え方を確かめられます。</li>
+      <li>配信の終わりに「▶ エンドロール開始」を押します（ダッシュボードの「🎞 エンドロール」からも押せます）。</li>
+    </ol>
+    <ul>
+      <li><strong>長さ：</strong> エンディング用の曲の長さに合わせるか、秒数で決められます。</li>
+      <li><strong>載せたくない人：</strong> 「記録しない人」に入れた人は載りません。</li>
+      <li><strong>クリップ：</strong> その日の Twitch クリップのサムネイルを挟めます。v1.0.4 からは<strong>動画でも流せます</strong>（既定は OFF・Twitch の追加の許可が要ります）。</li>
+    </ul>
+
+    <h2 id="rehearsal">⑦-6 配信の前にリハーサルで確かめる</h2>
+    <p><span class="muted">v1.0.2〜。</span><span class="pill">テスト/ログ</span>ページの「<strong>🎬 リハーサル</strong>」は、本番と同じ入口に練習の配信（Twitch）を流して、コメント・アラート・チャネポ・視聴者数・字幕が<strong>本番で出るか</strong>を確かめる機能です。チャットへの投稿や、名簿・集計の書き換えはしません。</p>
+    <figure class="gvid">
+      <img src="assets/shots/rehearsal-result.webp" alt="リハーサルの結果。出たもの・自分の目で確かめるもの・設定を見直すものが、理由と「そこへ」のボタンつきで並んでいる" width="1440" height="900" loading="lazy" style="display:block;width:100%;height:auto">
+      <figcaption>結果の例：✅ は出たもの、👀 は OBS を見て自分で確かめるもの、⚠ は設定を見直すもの。「そこへ ↗」でその設定へ飛べます。</figcaption>
+    </figure>
+    <div class="note">各ページの「▶ テスト」は<strong>見た目</strong>を確かめるもの、リハーサルは<strong>本番で出るか</strong>を確かめるものです。</div>
 
     <h2 id="trouble-basic">⑧ 困ったとき（基本）</h2>
     <p style="margin-top:-4px">配信中や配信前に「あれ？」となった時に、落ち着いて対処するための道具をひと通り用意しています（v0.8.0〜）。</p>
@@ -424,7 +459,7 @@
       <div class="cause">「チャット翻訳」がOFFのことが多いです。翻訳先（エンジン）が一時的に使えなくなっていることもあります。</div>
       <ul>
         <li>「チャット翻訳」がONか確認（音声・コメントページ）。言語は自動検出です。</li>
-        <li><strong>総合診断を実行してください（v0.9.3〜）。</strong>「翻訳エンジン」の行に、<strong>いま実際に使える翻訳先</strong>が出ます。使えるのが1つだけのときは注意も出ます。<span class="muted">※翻訳先は4つあり、順に試して1つでも通れば翻訳されます。全部だめなときは何も表示されません（誤った文が出ないようにするためです）。</span></li>
+        <li><strong>総合診断を実行してください（v0.9.3〜）。</strong>「翻訳エンジン」の行に、<strong>いま実際に使える翻訳先</strong>が出ます。使えるのが1つだけのときは注意も出ます。<span class="muted">※翻訳先は DeepL（キーがあるとき）・Google 翻訳・MyMemory の 3 つ（ON にしていれば内蔵の翻訳も）で、順に試して1つでも通れば翻訳されます。全部だめなときは何も表示されません（誤った文が出ないようにするためです）。</span></li>
         <li>ずっと不安定な場合は、<span class="pill">音声・コメント</span>の「翻訳エンジン設定」にある「DeepL API キー（任意）」に<strong>DeepL の無料キー</strong>を入れると安定します（登録は任意です。無くても動きます）。</li>
       </ul>
       <div class="jump">→ 関連: <a href="#twitch">⑤ コメント連動・翻訳</a></div>

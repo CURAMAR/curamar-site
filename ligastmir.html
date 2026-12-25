@@ -104,6 +104,7 @@
   .shots figure{margin:0;background:var(--bg-soft);border:1px solid var(--bg-line);border-radius:12px;overflow:hidden;transition:border-color .2s,transform .2s}
   .shots figure:hover{border-color:var(--accent);transform:translateY(-3px)}
   .shots img{width:100%;height:auto;display:block;aspect-ratio:16/10;object-fit:cover;object-position:top left;background:#0b0e12}
+  .shots video{width:100%;height:auto;display:block;aspect-ratio:16/9;background:#0b0e12}
   .shots img.fit-full{object-fit:contain;aspect-ratio:16/9}
   .shots figcaption{font-size:12.5px;color:var(--ink-dim);padding:9px 13px;line-height:1.6}
   .shots figcaption strong{color:var(--ink);font-size:13px}
@@ -186,8 +187,8 @@
 
   <figure class="hero-media">
     <video src="assets/video/structure.mp4" poster="assets/video/structure-poster.jpg" autoplay loop muted playsinline preload="metadata"
-           aria-label="Ligastmir の機能構造アニメーション。Twitch / YouTube のコメント、フォローやサブスクなどの視聴者アクション、マイクの声を Ligastmir がまとめ、字幕・翻訳・読み上げ・コメビュー・演出・セーフティに分けて出力する様子。"></video>
-    <figcaption><strong>コメント・視聴者アクション・マイクの声</strong>を Ligastmir がまとめ、<strong>字幕 / 翻訳 / 読み上げ / コメビュー / 演出 / セーフティ</strong>へ。使いたい機能だけONにできます。</figcaption>
+           aria-label="Ligastmir の機能構造アニメーション。Twitch / YouTube のコメント、フォローやサブスクなどの視聴者アクション、マイクの声を Ligastmir がまとめ、字幕・翻訳・読み上げ・コメビュー・演出・エンドロール・カウンター・セーフティに分けて出力する様子。"></video>
+    <figcaption><strong>コメント・視聴者アクション・マイクの声</strong>を Ligastmir がまとめ、<strong>字幕 / 翻訳 / 読み上げ / コメビュー / 演出 / エンドロール / セーフティ</strong>へ。使いたい機能だけONにできます。</figcaption>
   </figure>
 </div>
 
@@ -239,8 +240,8 @@
       <div class="card"><div class="k">TRANSLATE</div><h3>字幕・コメント翻訳</h3><p>日本語字幕の下に翻訳字幕（英語など 12 言語から、同時に 3 つまで）。海外視聴者のコメントを日本語にも。無料エンジンが標準で、DeepL のキーがあればより自然な訳に。</p></div>
       <div class="card"><div class="k">TTS</div><h3>コメント読み上げ</h3><p>コメントを音声合成で読み上げ。VOICEVOX（ずんだもん等）・Windows標準・棒読みちゃんに対応。読み上げ辞書やNGワードも。</p></div>
       <div class="card"><div class="k">COMMENTS</div><h3>コメビュー・弾幕</h3><p>チャットを画面に表示。弾幕や、スタンプ・リアクションがふわっと浮かぶエモートフロート演出も。</p></div>
-      <div class="card"><div class="k">ALERT</div><h3>アラート演出</h3><p>フォロー・サブスク・レイド・チャンネルポイント交換で画面に演出。報酬ごとに画像・音を割り当てられます。</p></div>
-      <div class="card"><div class="k">OBS</div><h3>OBS 連携</h3><p>WebSocket で接続して、ダッシュボードからシーン切替・配信開始/停止。OBSウィンドウに戻らず手元で操作。</p></div>
+      <div class="card"><div class="k">ALERT</div><h3>アラート演出</h3><p>フォロー・サブスク・レイド・チャンネルポイント交換で画面に演出。報酬ごとに画像・音を割り当てられ、「おみくじ」のようにランダムで出すこともできます。</p></div>
+      <div class="card"><div class="k">OBS</div><h3>OBS 連携</h3><p>WebSocket で接続して、ダッシュボードからシーン切替・配信開始/停止。レイドを送ったあと、配信を自動で終えることもできます（既定は OFF）。</p></div>
       <div class="card"><div class="k">VIEWERS</div><h3>常連バッジ・視聴者演出</h3><p>コメント数に応じた進化バッジや、チャンネルポイント報酬ごとの演出で、視聴者との時間がちょっと楽しくなります。</p></div>
       <div class="card"><div class="k">DASHBOARD</div><h3>配信支援ダッシュボード</h3><p>配信前チェック・定期コメント・一括スタート・イベント発火テストを一画面に。「今どの機能が動いているか」「ONにしたのに前提が足りず動いていない箇所」もひと目で分かります。</p></div>
       <div class="card"><div class="k">SAFETY</div><h3>安心セーフティ</h3><p>配信中に困ったら、全ページのヘッダから「軽い停止」で読み上げ・翻訳・演出をワンボタン停止（コメント表示は続く）。外部接続の一括切断や、負荷を下げる軽量モードも。</p></div>
@@ -252,21 +253,24 @@
       <div class="card"><div class="k">SING</div><h3>上級者アクション</h3><p>文章をメロディに乗せる「ちょい足し歌わせ」、VOICEVOX の歌う機能を使う「がっつり歌唱」、パターンで読み替える正規表現辞書。歌は WAV に書き出して効果音にも。</p></div>
       <div class="card"><div class="k">BGM</div><h3>BGM 再生</h3><p>取り込んだ音源をツール内で再生。読み上げ中は自動で音量を下げるので、しゃべりが埋もれません。</p></div>
       <div class="card"><div class="k">BACKUP</div><h3>設定・名簿のバックアップ</h3><p>設定・読み上げ辞書・名簿・集計を起動のたびに自動で控え、前の状態に戻せます。戻す前の状態も控えるのでやり直しも可能。控えはパソコンの中だけ。</p></div>
+      <div class="card"><div class="k">ENDROLL</div><h3>エンドロール</h3><p>その日フォロー・サブスク・レイドなどで来てくれた人の名前を、配信の最後に映画のように流します。曲の長さに合わせたり、名前を出さず人数だけにしたりもできます。</p></div>
+      <div class="card"><div class="k">REHEARSAL</div><h3>リハーサル</h3><p>本番と同じ入口に練習の配信を流して、コメント・アラート・チャネポ・字幕がちゃんと出るかを、配信の前に確かめられます。チャットには投稿しません。</p></div>
+      <div class="card"><div class="k">COUNTER</div><h3>カウンター</h3><p>デス数やキル数、フォローやサブスクで増える企画の回数を数えて、OBS に出せます。ひな形から作れて、押し間違いも取り消せます。</p></div>
     </div>
 
     <figure class="fmap">
-      <img src="assets/diagrams/feature-map.svg" alt="Ligastmirの機能マップ。①主要機能（音声認識字幕・翻訳・コメント読み上げ・コメビュー弾幕・OBS連携・セーフティ診断）、②それぞれに付随する機能、③カスタム次第でできること（リアクション演出・チャネポ演出・着せ替え・常連バッジ・コメントピックアップ・定期コメント・辞書やダッシュボード構成の共有）の3層構造。コメントを使う機能はTwitchかYouTubeのどちらかの接続でOK、通知演出とチャネポはTwitch認証が必要、字幕はマイクだけで動く。" width="980" height="690" loading="lazy">
+      <img src="assets/diagrams/feature-map.svg" alt="Ligastmirの機能マップ。①主要機能（音声認識字幕・翻訳・コメント読み上げ・コメビュー弾幕・OBS連携・セーフティ診断）、②それぞれに付随する機能、③カスタム次第でできること（リアクション演出・チャネポ演出・着せ替え・常連バッジ・コメントピックアップ・定期コメント・辞書やダッシュボード構成の共有・エンドロール・カウンター・リハーサル）の3層構造。コメントを使う機能はTwitchかYouTubeのどちらかの接続でOK、通知演出とチャネポはTwitch認証が必要、字幕はマイクだけで動く。" width="980" height="752" loading="lazy">
       <figcaption><strong>機能マップ</strong> — ①主要機能 → ②付随する機能 → ③カスタム次第でできること。何と何がつながっているかを1枚に。<strong>クリックで拡大できます。</strong></figcaption>
     </figure>
 
     <p class="txt" style="margin-top:22px">各機能の詳しい設定方法は <a href="guide.html" style="color:var(--accent-cool)">使い方ガイド</a> に、導入前のよくある質問は <a href="faq.html" style="color:var(--accent-cool)">FAQ</a> にまとめています。</p>
 
-    <!-- 画面で見る（実画面スクショ・2026-12-10 v1.0.2 の画面で撮り直し＝ligastmir の site_capture のお試し表示） -->
+    <!-- 画面で見る（実画面スクショ・2026-12-24 v1.0.4 の画面で撮り直し＝ligastmir の _handoff/tools/site_shots.py） -->
     <h3 style="font-family:var(--font-disp);font-size:20px;font-weight:700;margin:44px 0 6px">📸 画面で見る</h3>
-    <p class="txt">実際の画面です（v1.0.2）。多機能ですが、<strong>使う機能だけONにすればいい</strong>ので、見た目ほど難しくありません。</p>
+    <p class="txt">v1.0.4 の画面です（名前・コメント・後ろの景色は見本です）。多機能ですが、<strong>使う機能だけONにすればいい</strong>ので、見た目ほど難しくありません。</p>
     <div class="shots">
       <figure>
-        <img src="assets/shots/dashboard.webp" alt="Ligastmirのダッシュボード画面。配信ステータス・コメント欄・クイック操作・音量・ライブログをウィジェットで1画面に集約" width="1440" height="900" loading="lazy">
+        <img src="assets/shots/dashboard.webp" alt="Ligastmirのダッシュボード画面。配信ステータス・視聴者数・コメントの一覧・音量・エンドロール・BGM・ライブログが1画面に並んでいる" width="1440" height="900" loading="lazy">
         <figcaption><strong>ダッシュボード</strong> — 配信まわりの操作と状態を1画面に。ウィジェットは自由に配置できます。</figcaption>
       </figure>
       <figure>
@@ -278,8 +282,25 @@
         <figcaption><strong>コメビュー</strong> — 海外コメントは原文＋日本語訳の2段表示。常連バッジも出せます。</figcaption>
       </figure>
       <figure>
-        <img src="assets/shots/welcome.webp" alt="初回起動時のようこそ画面。機能の説明と、ゲーム配信・雑談配信などの配信スタイル選択ボタン" width="1440" height="900" loading="lazy">
-        <figcaption><strong>初回ようこそ</strong> — 配信スタイルを選ぶだけで、合ったレイアウトが設定されます。</figcaption>
+        <video src="assets/clips/endroll.mp4" poster="assets/clips/endroll-poster.webp" autoplay loop muted playsinline preload="none"
+               aria-label="エンドロールが流れる様子。フォロー・サブスク・レイドなどで来てくれた人の名前が下から上へ流れ、最後に「ご視聴ありがとうございました！」と出る"></video>
+        <figcaption><strong>エンドロール</strong> — 来てくれた人の名前を、配信の最後に。文言も背景も変えられます。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/shots/counter-overlay.webp" class="fit-full" alt="カウンターの表示例。画面の左上に「腕立て 残り 70 回」と出て、その下に「+10 サブスク！」のポップアップが出ている" width="1920" height="1080" loading="lazy">
+        <figcaption><strong>カウンター</strong> — サブスクなどで企画の回数が増える例。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/shots/alert-follow.webp" class="fit-full" alt="フォローのアラートの表示例。同梱のハートの絵と New Follower! の文字、フォローした人の名前が出ている" width="1280" height="720" loading="lazy">
+        <figcaption><strong>アラート</strong> — 同梱の絵（112 枚）から選ぶだけでも始められます。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/shots/rehearsal-result.webp" alt="リハーサルの結果。出たもの・自分の目で確かめるもの・設定を見直すものが、理由と「そこへ」のボタンつきで並んでいる" width="1440" height="900" loading="lazy">
+        <figcaption><strong>リハーサル</strong> — 本番で出るかを配信前に。足りない設定へはボタンで飛べます。</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/shots/welcome.webp" alt="初回起動時のようこそ画面。「はじめに、3つだけ」として、OBSへの出し方・使う機能だけONにすること・困ったときの総合診断が書かれている" width="1440" height="900" loading="lazy">
+        <figcaption><strong>初回ようこそ</strong> — 最初に押さえることは 3 つだけ。配信スタイルを選ぶと、合ったレイアウトになります。</figcaption>
       </figure>
       <figure>
         <img src="assets/shots/reaction-alert.webp" class="fit-full" alt="リアクション演出の表示例。コメントのキーワードに反応して画面に演出カードが表示されている" width="1280" height="720" loading="lazy">

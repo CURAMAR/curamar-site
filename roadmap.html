@@ -160,7 +160,7 @@
   <article>
     <span class="doc-eyebrow">ROADMAP</span>
     <h1>Ligastmir <span class="hl">進化マップ</span></h1>
-    <div class="updated">🕒 最終更新: 2026-12-11</div>
+    <div class="updated">🕒 最終更新: 2026-12-26</div>
 
     <div class="disclaimer">
       このページは、Ligastmir の<strong>今後の構想</strong>を共有するためのものです。
@@ -175,9 +175,9 @@
 
     <!-- 2026-09-25: いまどこ？（配布中 → 次 → その次）。ここを見れば流れが分かる -->
     <div class="now">
-      <div class="step on"><span class="k">配布中</span><b>v1.0.4</b><span class="s">レイドのあと自動で終える・クリップの動画・カウンター ほか</span></div>
+      <div class="step on"><span class="k">配布中</span><b>v1.0.5</b><span class="s">見どころのしおり・カウンターで企画を組む・エンドロールの仕上げ・リハーサルを広げる</span></div>
       <div class="step next"><span class="k">次</span><b>v1.1.0</b><span class="s">外部ツールとつなぐ</span></div>
-      <div class="step"><span class="k">その次</span><b>v1.0.4 のあと</b><span class="s">エンドロールの仕上げ ほか</span></div>
+      <div class="step"><span class="k">その次</span><b>v1.1.x</b><span class="s">リンクの案内・BGM の曲名表示など（候補）</span></div>
     </div>
 
     <div class="legend">
@@ -189,12 +189,12 @@
       <span class="bdg done" style="color:var(--ink-dim);border-style:dashed;white-space:normal;border-radius:12px">🙋 協力募集中 のラベルがある項目は、力を貸してもらえると助かります</span>
     </div>
 
-    <h2 class="dev">🔨 開発中 <span class="cnt">— 完成したものから次のバージョンに入ります（まだ配布していません）</span></h2>
+    <h2 class="dev">🔨 開発中 <span class="cnt">— 作る順番が決まっているもの。完成したものから次のバージョンに入ります（まだ配布していません）</span></h2>
     <div class="items">
       <div class="item">
-        <div class="t">🎞 エンドロールの仕上げ</div>
-        <div class="d">OBS の画面の静止画を自動で残す、映画のような見せ方、見た目と文言のプリセット、好きなフォントファイル、配信の外で OBS に通して試す機能など。リプレイバッファの動画もここで考えます。</div>
-        <div class="meta"><span class="ver">v1.0.4 のあと</span></div>
+        <div class="t">🧩 外部ツール（一緒に起動・外部連携）</div>
+        <div class="d">同じパソコンのほかのソフトを、Ligastmir と一緒に起動したり、つないで状態を見たり、動かす／止めるを切り替えたりできるようにする構想です。つなぐのは<strong>このパソコンの中だけ</strong>で、Ligastmir から相手に渡すのは「動かす／止める」と「配信中かどうか」だけにするつもりです。<strong>コメントや視聴者の名前は渡しません。</strong>はじめは OFF で、自分でつないだときだけ動く形を考えています。</div>
+        <div class="meta"><span class="ver">v1.1.0 予定</span><a class="help" href="collaborate.html">🙋 外部連携の検証</a></div>
       </div>
       <div class="item">
         <div class="t">🧪 テスターの声を反映する調整</div>
@@ -211,24 +211,39 @@
     <h2 class="review">🔍 検討中 <span class="cnt">— やる方向で設計・相談しています</span></h2>
     <div class="items">
       <div class="item">
+        <div class="t">📡 外部ツールへ渡せる情報を増やす</div>
+        <div class="d">v1.1.0 でつないだ外部ツールへ、読み上げの開始・終了、字幕の文、チャネポの交換を渡せるようにする構想です。自分で演出や記録のツールを作る人向けです。どれも<strong>はじめは OFF</strong> で、許可した相手にだけ渡します。チャネポは<strong>自分で選んだ報酬だけ</strong>で、渡すのは交換した人の ID と名前まで（入力した文は渡しません）。</div>
+        <div class="meta"><span class="ver">v1.1.x の候補</span></div>
+      </div>
+      <div class="item">
+        <div class="t">🌐 自分の Google アカウントで翻訳</div>
+        <div class="d">Google の Apps Script を使い、自分のアカウントの枠で翻訳する方法です。字幕に使える速さかどうかを、先に確かめます。</div>
+        <div class="meta"><span class="ver">v1.1.x の候補</span></div>
+      </div>
+      <div class="item">
+        <div class="t">🔗 リンクの案内</div>
+        <div class="d">視聴者がチャットに「!プレイリスト」や「!discord」のような言葉を書いたら、決めておいたリンクを自動で返す機能です。配信者が自分で貼るためのボタンも付けるつもりです。</div>
+        <div class="meta"><span class="ver">v1.1.x の候補</span></div>
+      </div>
+      <div class="item">
+        <div class="t">🎵 BGM の曲名表示</div>
+        <div class="d">Ligastmir で流している BGM の曲名・作者・クレジットを、OBS の画面に出せるようにします。エンドロールにも並べられるようにする構想です。</div>
+        <div class="meta"><span class="ver">v1.1.x の候補</span></div>
+      </div>
+      <div class="item">
         <div class="t">🎛 配信プロファイル（まとめて切り替え）</div>
         <div class="d">「DBD 配信」「雑談」などの配信ごとに、タイトルのひな形・カテゴリ・タグ・チャネポの報酬セット・演出を<strong>一式で保存して切り替え</strong>られるようにする構想です。カテゴリ（ゲーム）が変わったら自動で切り替えることも考えています。</div>
-        <div class="meta"><span class="ver">v1.0 のあと</span></div>
+        <div class="meta"><span class="ver">v1.2.0 の候補</span></div>
       </div>
       <div class="item">
         <div class="t">🪙 チャネポの報酬を Ligastmir から作成・編集</div>
         <div class="d">価格・コメント入力の有無・有効／一時停止などを Ligastmir から変えられるようにする構想です。※Twitch の仕様で、<strong>報酬のアイコンはどのアプリからも設定できません</strong>（Twitch 側で設定します）。また Twitch のダッシュボードで作った報酬は、アプリから価格などを変えられない決まりです。</div>
-        <div class="meta"><span class="ver">v1.0 のあと</span></div>
+        <div class="meta"><span class="ver">v1.2.0 の候補</span></div>
       </div>
       <div class="item">
         <div class="t">🎬 OBS のソース表示・フィルター・動画再生を演出に</div>
         <div class="d">チャネポやリアクションをきっかけに、OBS のソースを出す／隠す、フィルターを切り替える、動画を再生する、といった操作をできるようにする構想です。</div>
-        <div class="meta"><span class="ver">v1.0 のあと</span></div>
-      </div>
-      <div class="item">
-        <div class="t">🍎 Mac 対応</div>
-        <div class="d">いまは Windows 専用です。いちばんの機能の字幕（音声認識）の仕組みから作り直しが必要なため、v1.0 のあとに実現できるかを調べます。</div>
-        <div class="meta"><span class="ver">v1.0 のあと・調査から</span></div>
+        <div class="meta"><span class="ver">v1.2.0 の候補</span></div>
       </div>
       <div class="item">
         <div class="t">🤝 協力者ページ・進化マップの整備</div>
@@ -240,24 +255,44 @@
         <div class="d">協力してくれた方の紹介文やタグを載せ始めました。その人の配信を見つけやすくするため、少しずつ増やしていきます。</div>
         <div class="meta"><span class="ver">随時</span><a class="help" href="collaborate.html">🙋 協力募集中</a></div>
       </div>
-      <div class="item">
-        <div class="t">🧩 外部ツール（一緒に起動・外部連携）</div>
-        <div class="d">同じパソコンのほかのソフトを、Ligastmir と一緒に起動したり、つないで状態を見たり、動かす／止めるを切り替えたりできるようにする構想です。つなぐのは<strong>このパソコンの中だけ</strong>で、Ligastmir から相手に渡すのは「動かす／止める」と「配信中かどうか」だけにするつもりです。<strong>コメントや視聴者の名前は渡しません。</strong>はじめは OFF で、自分でつないだときだけ動く形を考えています。</div>
-        <div class="meta"><span class="ver">v1.1.0 予定</span><a class="help" href="collaborate.html">🙋 外部連携の検証</a></div>
-      </div>
     </div>
 
     <h2 class="idea">💭 アイデア段階 <span class="cnt">— やるか未定・種の段階です</span></h2>
     <div class="items">
       <div class="item">
+        <div class="t">🙋 参加型の順番待ちボード</div>
+        <div class="d">参加型の配信で、チャネポなどの「参加希望」を順番待ちの一覧にし、来た回数や常連バッジを見ながら「入れる／今回は見送り／次回優先」を選べるようにする案です。</div>
+        <div class="meta"><span class="ver">v1.1.x で検討</span></div>
+      </div>
+      <div class="item">
+        <div class="t">👋 初見さんのあいさつ待ち</div>
+        <div class="d">初見さんのコメントを、配信者が ✓ を押すまで手元に残しておく案です。ゲーム中に流れて気づけなかった、を減らします。</div>
+        <div class="meta"><span class="ver">v1.1.x で検討</span></div>
+      </div>
+      <div class="item">
+        <div class="t">🪟 OBS の中から操作できる小窓（ドック）</div>
+        <div class="d">ダッシュボードのパネルを OBS のドックに出して、画面を切り替えずに操作できるようにする案です。最初は見るだけの形から考えます。</div>
+        <div class="meta"><span class="ver">v1.3.0 で検討</span></div>
+      </div>
+      <div class="item">
         <div class="t">🏪 ストア版（Microsoft Store）</div>
         <div class="d">インストーラーの次の段階として、Microsoft Store から入れられる形も考えています。Windows の「発行元を確認できません」のような止められ方が起きにくくなります。</div>
-        <div class="meta"><span class="ver">v1.0 のあと</span></div>
+        <div class="meta"><span class="ver">時期は未定</span></div>
+      </div>
+      <div class="item">
+        <div class="t">🍎 Mac 対応</div>
+        <div class="d">いまは Windows 専用です。いちばんの機能の字幕（音声認識）の仕組みから作り直しが必要なため、v1.0 のあとに実現できるかを調べます。</div>
+        <div class="meta"><span class="ver">時期は未定・調査から</span></div>
       </div>
     </div>
 
     <h2 class="hold">⏸ 保留・条件待ち <span class="cnt">— 需要・コスト・前提が揃ってから</span></h2>
     <div class="items">
+      <div class="item">
+        <div class="t">🎥 リプレイバッファの動画をエンドロールに</div>
+        <div class="d">OBS のリプレイバッファで残した動画を流す案です。使いたい人がどのくらいいるかを見てから考えます。</div>
+        <div class="meta"><span class="ver">要望があれば</span></div>
+      </div>
       <div class="item">
         <div class="t">🧩 公式の視聴者参加型拡張</div>
         <div class="d">需要が見えてから、別プロジェクトとして考えます。</div>
@@ -265,11 +300,11 @@
       </div>
     </div>
 
-    <h2 class="done">✅ 実装済み <span class="cnt">— 配布中の v1.0.4 で使えます</span></h2>
+    <h2 class="done">✅ 実装済み <span class="cnt">— 配布中の v1.0.5 で使えます</span></h2>
     <p class="donenote">使える機能を分野ごとにまとめています（押すと開きます）。設定項目の一つひとつまで知りたいときは <a href="ligastmir-features.html">全機能・設定項目一覧</a>、版ごとの変更は <a href="changelog.html">更新履歴</a> へ。</p>
     <div class="dgroups">
       <details class="dgrp">
-        <summary>🎤 字幕・翻訳 <span class="n">14</span></summary>
+        <summary>🎤 字幕・翻訳 <span class="n">15</span></summary>
         <ul>
           <li>話した内容を OBS に字幕表示（フォント5種・表示位置・最大行数・翻訳字幕の別配置）<span class="ver">v0.7.0</span></li>
           <li>海外コメントを日本語に翻訳して2段表示＋読み上げ／自分の字幕に翻訳を重ねる<span class="ver">v0.7.0</span></li>
@@ -285,6 +320,7 @@
           <li>内蔵の翻訳（Chrome／Edge の機能で PC の中で訳す・文字数の上限なし）と翻訳エンジンごとの上限の表<span class="ver">v0.9.11</span></li>
           <li>字幕の帯（背景・半透明も）・「内蔵の翻訳を使う」を ON にしたら内蔵の翻訳がいちばん先に（認識も最初から裏のブラウザで）<span class="ver">v1.0.1</span></li>
           <li>字幕の翻訳であいづち・短い文を訳さない・翻訳の待ち方（速さ優先／バランス／正確さ優先）<span class="ver">v1.0.2</span></li>
+          <li>NG ワードを含むコメントは訳さない・前の文の翻訳の失敗で、いまの訳が消える不具合の修正<span class="ver">v1.0.5</span></li>
         </ul>
       </details>
       <details class="dgrp">
@@ -301,7 +337,7 @@
         </ul>
       </details>
       <details class="dgrp">
-        <summary>💬 コメビュー・演出 <span class="n">17</span></summary>
+        <summary>💬 コメビュー・演出 <span class="n">18</span></summary>
         <ul>
           <li>リアクションパレット（キーワード・スタンプ・イベントで画像・効果音・絵文字）<span class="ver">v0.7.0</span></li>
           <li>常連バッジ（コメント数で進化・段数・名前・色）と名簿<span class="ver">v0.7.0</span></li>
@@ -320,10 +356,11 @@
           <li>消されたコメントの追従（コメビュー・弾幕・ピックアップ・読み上げ）・YouTube のスーパーチャット／メンバーの表示と読み上げ<span class="ver">v0.9.10</span></li>
           <li>演出の操作（⏭ 1 件飛ばす・⏹ 全部消す・↩ 戻す）・順番待ちが多いときは短く・ギフトのサブスクを贈った人の 1 件にまとめる・看板テロップのパターンと自動の切り替え・横に流す・{時刻} などの言葉<span class="ver">v1.0.2</span></li>
           <li>🎲 チャネポのランダム再生とおみくじ型・🧮 カウンター（デス数や企画の数を OBS とパネルに）<span class="ver">v1.0.4</span></li>
+          <li>🧮 カウンターで企画を組む（入力フォームと点数の決まり・チャットコマンド・ホットキー・見本 8 つ）<span class="ver">v1.0.5</span></li>
         </ul>
       </details>
       <details class="dgrp">
-        <summary>🎬 配信・OBS <span class="n">12</span></summary>
+        <summary>🎬 配信・OBS <span class="n">16</span></summary>
         <ul>
           <li>OBS連携（シーン切替・配信開始/停止）・同伴起動・配信タイトル/カテゴリ/サムネイルの変更（タイトルは Twitch / YouTube 両方へ一度に）<span class="ver">v0.7.0</span></li>
           <li>「同伴機能」ページ（VOICEVOX・棒読みちゃん・わんコメ・OBS を一緒に起動）<span class="ver">v0.7.2</span></li>
@@ -337,10 +374,14 @@
           <li>🎬 リハーサル（本番と同じ入口に練習の配信を流して、コメント・アラート・チャネポ・字幕が本番で出るかを配信の前に確かめる）<span class="ver">v1.0.2</span></li>
           <li>🎞 エンドロール（今日来てくれた人の名前を流す・見出しごとに名前／人数だけ／出さない・背景の画像やループ動画・ED 用の曲に合わせる・滑り込み・その日の Twitch クリップのサムネイル）<span class="ver">v1.0.3</span></li>
           <li>🚪 レイドのあと配信を自動で終える（「取り消す」・エンドロールを待つ・録画は止めない）・🎞 エンドロールで Twitch クリップの動画とクリップの置き場所・🎬 いまの場面をクリップにする・同時配信の配信情報をまとめて反映（説明・カテゴリ・タグ・サムネイル）・BGM の音量を小さい側まで細かく・曲の大きさをそろえる<span class="ver">v1.0.4</span></li>
+          <li>🔖 見どころのしおり（配信中の場面に印・録画のその場面を開く・!しおり）・📄 YouTube の説明文のひな形<span class="ver">v1.0.5</span></li>
+          <li>🎞 エンドロールの仕上げ（OBS の画面を 📸 で残して流す・映画風・見た目と文言のプリセット・自分のフォント・視聴者が自分で名前を外せるコマンド・OBS で通して試す）<span class="ver">v1.0.5</span></li>
+          <li>🎬 リハーサルを広げる（レイド・荒らし・YouTube と同時配信の場面・リアクションと定期コメント・配信中も使える「1 件だけ試す」）<span class="ver">v1.0.5</span></li>
+          <li>回線が一瞬切れても「配信終了」にしない・YouTube の「ライブ開始待ち」が途中で終わる不具合の修正<span class="ver">v1.0.5</span></li>
         </ul>
       </details>
       <details class="dgrp">
-        <summary>🛟 安心・安全 <span class="n">12</span></summary>
+        <summary>🛟 安心・安全 <span class="n">13</span></summary>
         <ul>
           <li>「本物の確認」と起動時の自己チェック<span class="ver">v0.7.0</span></li>
           <li>セーフティ（軽い停止・外部一括切断・軽量モード）<span class="ver">v0.8.0</span></li>
@@ -354,6 +395,7 @@
           <li>インストーラー版へ引き継いだあと前の版の画面が開く不具合の修正・前の zip 版のショートカットを引き継ぎの窓からごみ箱へ<span class="ver">v1.0.1</span></li>
           <li>本番のチャネポの演出が黙って出ない不具合・閉じた直後に落ちる不具合の修正・軽量モードで字幕も止まることを表示・VOICEVOX 0.26／わんコメ 9.1 などへの対応<span class="ver">v1.0.2</span></li>
           <li>中の Python を 3.13 に・通信の部品（websockets）を 17.4 に・YouTube のつなぎ直しで切れていた間のスパチャのアラートが出ない不具合の修正・総合診断が届いていない通知を名前で出す<span class="ver">v1.0.3</span></li>
+          <li>総点検の修正（設定が初期値に戻る・書けなかったのに「保存しました」と出る・認証の結果ページの安全 ほか）・控えを取れないときは入れ替えや修復を中止・自動の投稿の失敗をログに<span class="ver">v1.0.5</span></li>
         </ul>
       </details>
       <details class="dgrp">

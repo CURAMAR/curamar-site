@@ -235,6 +235,9 @@
         <div class="st-t">古いフォルダから設定ファイルをコピーする</div>
         <div class="st-d">今まで使っていたフォルダ（<code>Ligastmir.exe</code> があった場所）から、次のファイル・フォルダを<strong>新しいフォルダ（<code>Ligastmir.exe</code> と同じ階層）へコピー</strong>します。<br>
         <code>config.json</code> / <code>tts_dict.json</code> / <code>viewers.json</code> / <code>viewer_stats.json</code> / <code>user_assets</code> フォルダ<br>
+        （あれば）<code>counters</code> フォルダ … カウンターの企画セットと記録<br>
+        （あれば）<code>highlights.json</code> … 見どころのしおりの一覧（v1.0.5〜）<br>
+        （あれば）<code>endroll_book.json</code> / <code>endroll_book_prev.json</code> / <code>endroll_shots</code> フォルダ … エンドロールの記録と、📸 で残した場面<br>
         （あれば）<code>voicevox_credit_overrides.json</code> … VOICEVOX のクレジット表記を自分で直した方だけ<br>
         （任意）<code>_backup</code> フォルダ … 設定の控えです。コピーしなくても新しい版でまた自動で作られますが、<strong>過去の控えごと引き継ぎたい場合</strong>は一緒にコピーしてください。<br>
         ※ <code>_internal</code> フォルダはプログラム本体なので<strong>触らない</strong>でください。<br>
@@ -281,7 +284,7 @@
     </div>
       <details style="margin:10px 0 0;font-size:13px;color:var(--ink-dim)">
         <summary style="cursor:pointer;color:var(--accent-cool)">引き継ぐもの・引き継がないもの</summary>
-        <p style="margin:8px 0 0"><strong>引き継ぐもの</strong>（コピーして、中身が同じことを確かめてから入れ替えます）: 設定（画面とオーバーレイの見た目・ダッシュボードの並び・リアクション・チャネポ・定期コメント・同伴機能のアプリの場所 など）・連携のキーとログイン（Twitch・YouTube の認証、DeepL・YouTube の API キー、OBS のパスワード。設定の中に暗号化して入っています。同じ PC ならそのまま使えます・別の PC では入れ直し）・読み上げ辞書と NG ワード・ファン名簿・視聴者集計・カウンターの企画セットと記録・見どころのしおりの一覧（どちらも v1.0.5〜）・VOICEVOX のクレジットの書き方を変えた分（あれば）・取り込んだ素材（素材倉庫のフォルダ分けごと）・設定の控え（「バックアップから戻す」の世代）。</p>
+        <p style="margin:8px 0 0"><strong>引き継ぐもの</strong>（コピーして、中身が同じことを確かめてから入れ替えます）: 設定（画面とオーバーレイの見た目・ダッシュボードの並び・リアクション・チャネポ・定期コメント・同伴機能のアプリの場所 など）・連携のキーとログイン（Twitch・YouTube の認証、DeepL・YouTube の API キー、OBS のパスワード。設定の中に暗号化して入っています。同じ PC ならそのまま使えます・別の PC では入れ直し）・読み上げ辞書と NG ワード・ファン名簿・視聴者集計・カウンターの企画セットと記録・見どころのしおりの一覧・エンドロールの記録と 📸 の場面（この 3 つは v1.0.5〜）・VOICEVOX のクレジットの書き方を変えた分（あれば）・取り込んだ素材（素材倉庫のフォルダ分けごと）・設定の控え（「バックアップから戻す」の世代）。</p>
         <p style="margin:8px 0 0"><strong>引き継がないもの</strong>（新しく作られます）: ダッシュボードに埋め込んだチャット欄のログイン（もう一度ログイン）・内蔵の翻訳のモデル（もう一度「取得する」・音声・コメント › 翻訳エンジン設定）・動作ログとコメントログ（前のフォルダに残ります）。</p>
       </details>
 

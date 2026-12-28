@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>OBSブラウザソースでコメントビューを表示する方法 — Ligastmir</title>
-<meta name="description" content="無料ツール Ligastmir で、Twitch / YouTube のコメントを OBS の配信画面に表示する方法。URLをブラウザソースに貼るだけ。文字サイズ・色・表示件数・フォントを調整でき、海外コメントの翻訳2段表示・常連バッジ・弾幕・エモート演出にも対応。">
+<title>OBSの配信画面にコメントを表示する方法｜Twitch・YouTube対応コメビュー — Ligastmir</title>
+<meta name="description" content="OBS の配信画面に、Twitch・YouTube のコメント（チャット）を表示する方法。コメビューの URL をブラウザソースに貼るだけ。文字サイズ・色・表示件数・フォントを調整でき、海外コメントの翻訳2段表示・常連バッジ・弾幕にも対応。無料ツール Ligastmir を使います（Windows 10 / 11）。">
 <link rel="canonical" href="https://curamar.space/feature-commentview.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="curamar.space">
-<meta property="og:title" content="OBSブラウザソースでコメントビューを表示する方法 — Ligastmir">
-<meta property="og:description" content="コメントを配信画面に。URLを貼るだけ・翻訳2段表示・常連バッジ・着せ替え対応。無料。">
+<meta property="og:title" content="OBSの配信画面にコメントを表示する方法（コメビュー） — Ligastmir">
+<meta property="og:description" content="Twitch・YouTube のコメントを配信画面に。URLを貼るだけ・翻訳2段表示・常連バッジ・着せ替え対応。無料。">
 <meta property="og:url" content="https://curamar.space/feature-commentview.html">
 <meta property="og:image" content="https://curamar.space/assets/shots/comment-overlay.webp">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="OBSブラウザソースでコメントビューを表示する方法 — Ligastmir">
-<meta name="twitter:description" content="コメントを配信画面に。URLを貼るだけ・翻訳2段表示・常連バッジ対応。無料。">
+<meta name="twitter:title" content="OBSの配信画面にコメントを表示する方法（コメビュー） — Ligastmir">
+<meta name="twitter:description" content="Twitch・YouTube のコメントを配信画面に。URLを貼るだけ・翻訳2段表示・常連バッジ対応。無料。">
 <meta name="twitter:image" content="https://curamar.space/assets/shots/comment-overlay.webp">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"HowTo","name":"OBSブラウザソースでコメントビューを表示する方法","description":"無料の配信支援ツール Ligastmir で、Twitch / YouTube のコメントを OBS の配信画面に表示する手順。","totalTime":"PT3M","tool":[{"@type":"HowToTool","name":"Ligastmir（無料）"},{"@type":"HowToTool","name":"OBS Studio"}],"step":[
+{"@context":"https://schema.org","@type":"HowTo","name":"OBSの配信画面にコメントを表示する方法（コメビュー）","description":"無料の配信支援ツール Ligastmir で、Twitch / YouTube のコメントを OBS の配信画面に表示する手順。","totalTime":"PT3M","tool":[{"@type":"HowToTool","name":"Ligastmir（無料）"},{"@type":"HowToTool","name":"OBS Studio"}],"step":[
 {"@type":"HowToStep","position":1,"name":"Ligastmir を起動して配信に接続する","text":"Ligastmir を起動し、「配信」ページで Twitch のチャンネル名を入れて接続します（匿名でOK）。YouTube は配信URLとAPIキーで接続します。"},
 {"@type":"HowToStep","position":2,"name":"コメントビューのURLをコピー","text":"「ブラウザソース」ページの一覧から、コメビューのURLをコピーします。"},
 {"@type":"HowToStep","position":3,"name":"OBSにブラウザソースを追加","text":"OBSでソース欄の＋→ブラウザを追加し、URLを貼り付けます。推奨サイズは幅1920×高さ1080（画面と同じ大きさにして、アプリ側で位置・余白・幅を決めます）。「非アクティブ時にソースをシャットダウンする」のチェックは外します。"},
@@ -117,10 +117,10 @@
 <div class="wrap">
   <article>
     <span class="doc-eyebrow">FEATURE / COMMENT VIEW</span>
-    <h1>OBSブラウザソースで<span class="hl">コメントビュー</span>を表示する方法</h1>
+    <h1>OBSの配信画面に<span class="hl">コメントを表示</span>する方法<span style="display:inline-block">（コメビュー）</span></h1>
 
     <div class="lead">
-      Ligastmir（無料）を使うと、Twitch / YouTube のコメントを<strong>カード形式で配信画面に表示</strong>できます。
+      Ligastmir（無料）を使うと、Twitch / YouTube のコメント（チャット）を<strong>カード形式で配信画面に表示</strong>できます（コメントビュー＝コメビュー）。
       URLを OBS のブラウザソースに貼るだけ。海外コメントは<strong>原文＋日本語訳の2段表示</strong>、
       よく来てくれる視聴者には<strong>常連バッジ</strong>も付けられます。見た目はアプリ側から
       <strong>リアルタイムに調整</strong>でき、OBSに貼ったまま反映されます。

@@ -1,6 +1,6 @@
 {
   "_書き方": "このファイルを直すだけで profile.html に出ます。games の group は main（よく配信）/ stream（配信で遊んだ）/ past（配信以外で遊んだ）。period・note・url は無ければ書かなくてよい。空の区分は画面に出ません。artists は本人が了承した名前とリンクだけ。",
-  "updated": "2026-12-24",
+  "updated": "2026-12-29",
   "games": [
     { "title": "Dead by Daylight", "group": "main", "note": "キラー専・アーティストメイン。カラスダウン最高で世界 4 位。" },
     { "title": "Escape from Tarkov", "group": "main" },
@@ -21,5 +21,7 @@
     { "when": "2026年10月", "text": "Ligastmir v1.0.0 を公開。インストーラーで入れられるようになりました。", "url": "ligastmir.html", "label": "Ligastmir を見る" },
     { "when": "2026年11月", "text": "Twitch のフォロワーが 500 人を超えました。ありがとうございます。" }
   ],
-  "artists": []
+  "artists": [
+    { "name": "空咲ちはや", "url": "https://lit.link/SorasakiTihaya", "note": "イラストレーター・Live2D モデラー。配信で使うスタンプを数個作ってもらいました。" }
+  ]
 }

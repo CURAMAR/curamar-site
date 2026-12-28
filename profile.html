@@ -118,7 +118,7 @@
 
     <section id="artists-sec" hidden>
       <h2>イラスト・ファンアート</h2>
-      <p>配信のイラストやファンアートを描いてくれた方々です。ありがとうございます。</p>
+      <p>配信のために描いてくれた方を紹介します。ありがとうございます。</p>
       <div class="games" id="artists"></div>
     </section>
 
@@ -188,7 +188,7 @@
     var artists = d.artists || [];
     if (artists.length){
       document.getElementById('artists').innerHTML = artists.map(function(a){
-        return card(a.url ? link(a.url, a.name) : esc(a.name), '', a.note);
+        return card((a.url ? link(a.url, a.name) : esc(a.name)) + ' さん', '', a.note);
       }).join('');
       document.getElementById('artists-sec').hidden = false;
     }

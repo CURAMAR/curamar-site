@@ -210,7 +210,8 @@
     <p class="muted" style="font-size:13px">※ <strong>弾幕</strong>（コメントが画面を横切る）と<strong>エモートフロート</strong>（スタンプが浮遊）は任意です。使いたいものだけ追加してください（追加しなければ表示も負荷もありません）。</p>
     <div class="safe"><strong>重要：</strong> ブラウザソースのプロパティで<strong>「非アクティブ時にソースをシャットダウンする」のチェックを必ず外して</strong>ください。<span class="muted">（入っていると映像が止まります）</span></div>
     <div class="warn-box"><strong>💡 追加した直後や配信開始時にソースが真っ白なとき：</strong> Ligastmir が起動する<strong>前</strong>に OBS がソースを読み込むと、その回だけ空ページのままになることがあります（管理者権限の話と同じく OBS 側の挙動で、ツールの不具合ではありません）。<strong>Ligastmir を先に起動</strong>してから OBS を開くか、真っ白なソースを<strong>右クリック →「更新」（キャッシュを更新）</strong>すると表示されます。ツールは古い表示をキャッシュしないので、一度正しく表示されれば以降は最新のままです。</div>
-    <div class="note">右上の小さなドットは<strong>接続中は消えます</strong>。赤く出たままなら、Ligastmir 側が起動しているか確認してください。</div>
+    <div class="note">右上の小さなドットは<strong>接続中は消えます</strong>。赤く出たままなら、Ligastmir 側が起動しているか確認してください。<br>
+      機能ごとの手順 → <a href="feature-subtitle.html">OBSでリアルタイム字幕を出す方法</a>／<a href="feature-commentview.html">OBSの配信画面にコメントを表示する方法</a></div>
 
     <h2 id="appearance">③ ブラウザソースの見た目を調整する</h2>
     <p>アプリの「<span class="pill">🖥 ブラウザソース</span>」ページで、各オーバーレイの見た目を<strong>その場で調整</strong>できます（OBSに貼ったまま変化が反映されます）。設定は<strong>自動保存</strong>され、OBSソースの再読込やアプリ再起動のあとも元に戻ります。</p>
@@ -281,7 +282,8 @@
       <li><strong>🔔 チャットの通知音（v0.9.3〜）：</strong> コメントが来たときに鳴る音を<strong>8種類</strong>から選べます（その場で<strong>試聴</strong>できます）。音量は読み上げとは<strong>別に</strong>調整できます。<br>★<strong>読み上げをOFFにしていても、通知音だけ鳴らせます。</strong> 謎解きゲームなどで「ネタバレは読ませたくないけれど、コメントの見逃しは避けたい」ときに使えます。<span class="muted">※連続で来ても1秒に1回にまとめて鳴るので、うるさくなりません。</span></li>
       <li><strong>🚫 NG ワードの例外と扱い（v0.9.8〜）：</strong> 英単語は語の頭から一致（rape で grape を止めない）。<strong>読んでよい言葉（例外）</strong>の欄と、見つけたときの扱い（<strong>読まない</strong>＝既定／「ピー」／飛ばす）。<span class="pill">音声・コメント</span>ページ。</li>
     </ul>
-    <div class="note">音量・話者・読み上げ前のお知らせ音などは<span class="pill">音声・コメント</span>ページで調整できます。設定は自動保存されます。</div>
+    <div class="note">音量・話者・読み上げ前のお知らせ音などは<span class="pill">音声・コメント</span>ページで調整できます。設定は自動保存されます。<br>
+      手順を最初から見たい方は → <a href="feature-tts.html">Twitch のコメントを読み上げる方法</a></div>
 
     <h2 id="twitch">⑤ コメント連動・翻訳（Twitch）</h2>
     <ul>

@@ -8,8 +8,8 @@
     "【不具合修正】🧮 カウンターの「OBS の見た目」のつまみが値ごとに引っかからず、なめらかに動くように／カウンターの設定の直しかけが、ページを開き直すと消えていたのを直しました／定期コメントが配信を始めた直後に 1 通出ることがあったのを直しました／選んだマイクが未選択に戻ることがあったのを直しました",
     "【安心運用】外部連携も「🔌 外部一括切断」でまとめて切れます（「止める」を伝えてから切ります）。総合診断に、外部ツールの状態が出ます。合言葉は暗号化して保存し、ログ・診断・報告用の zip には入れません"
   ],
-  "zip_sha256": "51eafa368225b7da30d476d8bc0e3a3dd940b9fd11581c57e4776b17d055da14",
-  "installer_sha256": "ed4da55bd1cbc212ae3c4a5ad36ddaa6ff136be9cc820db7add31793c2206f68",
+  "zip_sha256": "__ZIP_SHA256__",
+  "installer_sha256": "__INSTALLER_SHA256__",
   "download_url": "https://curamar.space/download.html",
   "critical": false,
   "integrity": {
@@ -33,6 +33,6 @@
     "v1.0.3": "a86c4a6d4fdecaf18192988cf8ee9d32c6abb96388b019e7bcd5149efb5c9998",
     "v1.0.4": "af10ccc0432369d25ae856e708f478e359ff7fb8c2ffbc313ec476372acdf25b",
     "v1.0.5": "492fcf24175b7424a09e2fc162a47b7fb81e0793bd6e42affadc20cc108c36f5",
-    "v1.1.0": "660710349b05ac28bebaa0237d88b7dafd38dfd5180bb9e700405d48d7c57d03"
+    "v1.1.0": "__FINGERPRINT__"
   }
 }

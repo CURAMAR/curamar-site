@@ -352,6 +352,42 @@
       <div class="more">→ <a href="feature-reaction.html">リアクション演出の設定方法</a></div>
     </div>
 
+      <!-- v1.1.1 配布（Release 本文の「★ 何もしなくても変わる点」と同じ事実） -->
+      <div class="qa" id="v111-changes">
+        <div class="q">v1.1.1 にしたら、何が変わる？（何もしなくても変わる点）</div>
+        <div class="a">
+          <strong>2 つあります。</strong><br>
+          ① <strong>エンドロールを使っていて、VOICEVOX で読み上げている方</strong>: 見出し「読み上げの声」が増え、使った声が「VOICEVOX:ずんだもん」の形で出ます。出したくないときは、エンドロールのページの「⑤ 文言」で外してください。<br>
+          ② <strong>ファン名簿</strong>: 「来た回数」を数え始めます（順番待ちで使います・このパソコンの中だけ）。前からいる人は「N 回以上」と出ます。<br>
+          順番待ち・スロット・リンクの案内・BGM の曲名は、自分で設定するまで何も出ません。
+        </div>
+      </div>
+
+      <div class="qa" id="voice-reset">
+        <div class="q">読み上げの声が「ずんだもん（あまあま）」に戻ってしまう</div>
+        <div class="a">
+          v1.1.0 までは、VOICEVOX を開かずに Ligastmir を起動すると、選んだ声が戻ることがありました。<strong>v1.1.1 で直しました。</strong>すでに戻っている場合は、VOICEVOX を開いてから、<span class="pill">音声・コメント</span>で一度だけ選び直してください。「四国めたん（あまあま）」を選んでもずんだもんの声になっていたのも、v1.1.1 で直しています。
+        </div>
+      </div>
+
+      <div class="qa" id="join-board">
+        <div class="q">順番待ちで、<code>!参加</code> と書いても並べません</div>
+        <div class="a">
+          <strong>受付</strong>: 「チャットの !参加 を受け付ける」に ✓ が入っているときだけ並べます。<br>
+          <strong>使える人</strong>: 「② 並び方の決まり」で、<code>!参加</code> を使える人を絞っていないか見てください。<br>
+          <strong>チャネポで並べない</strong>: 「参加希望の報酬の名前」が、Twitch の報酬の名前と同じかを見てください。もう並んでいる人・列がいっぱい（200 人）のときも増えません。ポイントは自動では返さないので、Twitch の報酬の画面から返してください。
+        </div>
+        <div class="more">→ <a href="guide.html#join-board">使い方 ⑦-7 参加型の配信で、順番を決める</a></div>
+      </div>
+
+      <div class="qa" id="chat-links">
+        <div class="q">リンクの案内が返ってきません</div>
+        <div class="a">
+          次の 4 つを見てください。① コメントが<strong>その言葉だけ</strong>か（ほかの文が付いていると反応しません）／② Twitch の認証が済んでいるか／③ 前に返してから 30 秒たっているか（行ごとに変えられます）／④ テストモードや「⏸ 軽い停止」になっていないか。YouTube のチャットには返しません。
+        </div>
+        <div class="more">→ <a href="guide.html#chat-links">使い方 ⑦-8 チャットでリンクを案内する</a></div>
+      </div>
+
       <!-- v1.1.0 外部ツール -->
       <div class="qa" id="ext-tools">
         <div class="q">外部ツールに登録したソフトが、一緒に起動しません／閉じません</div>
@@ -615,6 +651,24 @@
     </div>
 
     <h2 class="goal" id="goal">🎯 目的から探す</h2>
+
+    <div class="qa">
+      <div class="q">視聴者参加型の配信で、入る順番を決めたい</div>
+      <div class="a"><span class="pill">チャネポ</span>ページのいちばん下の「🙋 参加型の順番待ち」を使います。チャネポか <code>!参加</code> で並んだ人を、「▶ 次の組へ」で順番に入れられます（v1.1.1〜）。</div>
+      <div class="more">→ <a href="guide.html#join-board">使い方 ⑦-7 参加型の配信で、順番を決める</a></div>
+    </div>
+
+    <div class="qa" id="topic-slot">
+      <div class="q">話のネタや罰ゲームを、ルーレットで決めたい</div>
+      <div class="a"><span class="pill">チャネポ</span>ページの報酬の行で、「🎲 ランダム」の選び方を「🎰 スロット（ルーレット）」にして、お題を足します。スロットの URL を OBS に貼ると、交換されたときに回ります。チャネポを使わずに「🎰 いま回す」で回すこともできます（v1.1.1〜）。</div>
+      <div class="more">→ <a href="feature-reaction.html#slot">チャネポでスロット（ルーレット）</a></div>
+    </div>
+
+    <div class="qa">
+      <div class="q">流している BGM の曲名を、配信画面に出したい</div>
+      <div class="a"><span class="pill">BGM</span>ページの「🏷 曲名を配信画面に出す」で曲名を付けて、URL を OBS に貼ります。出るのは Ligastmir で流している BGM だけです（v1.1.1〜）。</div>
+      <div class="more">→ <a href="guide.html#bgm-title">使い方 ⑦-8</a></div>
+    </div>
 
     <div class="qa">
       <div class="q">Discord など、いつも使うソフトを一緒に起動したい</div>

@@ -352,6 +352,26 @@
       <div class="more">→ <a href="feature-reaction.html">リアクション演出の設定方法</a></div>
     </div>
 
+      <!-- v1.1.0 外部ツール -->
+      <div class="qa" id="ext-tools">
+        <div class="q">外部ツールに登録したソフトが、一緒に起動しません／閉じません</div>
+        <div class="a">
+          <strong>起動しない</strong>: 「Ligastmir の起動時に一緒に起動」に ✓ があるか、ファイルの場所が変わっていないかを見てください。すでに動いているソフトは、もう 1 つは起動しません。セーフモードでは起動しません。<br>
+          <strong>閉じない</strong>: 閉じるのは <strong>Ligastmir が起動した分だけ</strong>です。自分で先に開いていたソフト・配信中・別のプログラムに引き継いですぐ終わる形のソフトは閉じません。<br>
+          黒い画面で動くソフトは、数秒待ってから強制で閉じます。保存などの後始末があるソフトは、「一緒に閉じる」を OFF のままにして、手で閉じてください。
+        </div>
+        <div class="more">→ <a href="guide.html#external-tools">使い方 🧩 外部ツール</a></div>
+      </div>
+
+      <div class="qa" id="ext-link">
+        <div class="q">外部連携で「つながりません」「合言葉が合いません」と出ます</div>
+        <div class="a">
+          <strong>つながりません</strong>: 相手のソフトが起動しているか、相手の側で連携が ON か、ポート番号が両方の画面で同じかを見てください。<strong>Ligastmir との連携に対応していないソフトとはつながりません。</strong><br>
+          <strong>合言葉が合いません</strong>: 「🎲 作る」→「📋 コピー」で相手の画面に貼り直し、こちらでも「保存」を押してから「接続」してください。前後の空白が混ざっていないかも見てください。<br>
+          切れたあとは自動ではつなぎ直しません。使うときに、もう一度「接続」を押してください。
+        </div>
+      </div>
+
       <!-- v1.0.5 配布（Release 本文の「★ 何もしなくても変わる点」と同じ事実・配布文の付録 A） -->
       <div class="qa" id="v105-changes">
         <div class="q">v1.0.5 にしたら、何が変わる？（何もしなくても変わる点）</div>
@@ -595,6 +615,24 @@
     </div>
 
     <h2 class="goal" id="goal">🎯 目的から探す</h2>
+
+    <div class="qa">
+      <div class="q">Discord など、いつも使うソフトを一緒に起動したい</div>
+      <div class="a"><span class="pill">詳細設定 → 同伴機能</span>のいちばん下の「🧩 外部ツール」に足して、「Ligastmir の起動時に一緒に起動」に ✓ を入れます（v1.1.0〜・8 件まで）。</div>
+      <div class="more">→ <a href="guide.html#external-tools">使い方 🧩 外部ツール</a></div>
+    </div>
+
+    <div class="qa" id="ext-link-data">
+      <div class="q">外部連携では、相手のソフトに何が送られる？</div>
+      <div class="a">「動かす／止める」の合図・配信中かどうか・Ligastmir の版だけです。<strong>コメント・視聴者の名前・字幕の文は送りません。</strong>つなぐのは同じパソコンの中だけで、合言葉そのものも送りません（合っているかだけを確かめ合います）。</div>
+      <div class="more">→ <a href="privacy.html">プライバシーポリシー</a></div>
+    </div>
+
+    <div class="qa" id="ext-link-8765">
+      <div class="q">自分で作ったツールを Ligastmir とつなぎたい（8765 番につないでもいい？）</div>
+      <div class="a">8765 番は OBS に出す画面のための内部の通信で、形が予告なく変わるため、つながないでください。かわりに「外部連携」を使います。つなぎ方の決まりと Python の見本を公開しています（v1.1.0〜）。</div>
+      <div class="more">→ <a href="external-link.html">外部連携のつなぎ方（ツールを作る人向け）</a></div>
+    </div>
 
     <div class="qa">
       <div class="q">字幕だけ使いたい</div>

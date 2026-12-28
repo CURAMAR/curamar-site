@@ -37,7 +37,7 @@
 <g font-size="11.5" fill="#b9c6d1">
 <rect x="528" y="46" width="232" height="30" rx="7" fill="#101a20" stroke="#26343d"/><text x="542" y="65">言語の自動検出</text>
 <rect x="528" y="82" width="232" height="30" rx="7" fill="#101a20" stroke="#26343d"/><text x="542" y="101">日本語で2段表示・読み上げ</text>
-<rect x="528" y="118" width="232" height="30" rx="7" fill="#101a20" stroke="#26343d"/><text x="542" y="137">翻訳エンジン切替（無料標準）</text>
+<rect x="528" y="118" width="232" height="30" rx="7" fill="#101a20" stroke="#26343d"/><text x="542" y="137">翻訳エンジン切替（内蔵も可）</text>
 </g>
 
 <rect x="20" y="196" width="740" height="134" rx="12" fill="#16121c" stroke="#b78cff" stroke-opacity="0.38"/>

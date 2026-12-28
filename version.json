@@ -7,8 +7,8 @@
     "【新機能】🧮 カウンターの集計の面（フォームのある企画セット）の表示位置を変えられます: 上下・左右と、画面の端からの距離。既定は今までどおり真ん中です",
     "【安心運用】外部連携も「🔌 外部一括切断」でまとめて切れます（「止める」を伝えてから切ります）。総合診断に、外部ツールの状態が出ます。合言葉は暗号化して保存し、ログ・診断・報告用の zip には入れません"
   ],
-  "zip_sha256": "__ZIP_SHA256__",
-  "installer_sha256": "__INSTALLER_SHA256__",
+  "zip_sha256": "e97bd492d1213a7aa9a4ce6ae5a34ca8078885b23f43491c4d4f446790652282",
+  "installer_sha256": "a8dbd3b2f9bbadf3a79c44d08ba32c5f3db82da4692f5ab80ae029fe9a330bf1",
   "download_url": "https://curamar.space/download.html",
   "critical": false,
   "integrity": {
@@ -32,6 +32,6 @@
     "v1.0.3": "a86c4a6d4fdecaf18192988cf8ee9d32c6abb96388b019e7bcd5149efb5c9998",
     "v1.0.4": "af10ccc0432369d25ae856e708f478e359ff7fb8c2ffbc313ec476372acdf25b",
     "v1.0.5": "492fcf24175b7424a09e2fc162a47b7fb81e0793bd6e42affadc20cc108c36f5",
-    "v1.1.0": "__FINGERPRINT__"
+    "v1.1.0": "516380b474684282360172fe98b5bb3c0d8ea6e2d81f611b6e4c712a76d3422a"
   }
 }

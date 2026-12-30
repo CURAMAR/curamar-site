@@ -12,8 +12,8 @@
     "【不具合修正】VOICEVOX を開かずに起動すると、選んだ声が「ずんだもん（あまあま）」に戻ることがあったのと、「四国めたん（あまあま）」を選べなかったのを直しました／曲の一覧やマイクのソースを読めないときに設定が保存されると、エンドロールの曲・ミュート同期の相手の選びが消えることがあったのを直しました／AivisSpeech の声のクレジットが「VOICEVOX」と書かれていたのを直しました",
     "【変更】ファン名簿で「来た回数」を数え始めます（順番待ちで使います・このパソコンの中だけ）。前からいる人は「N 回以上」と出ます"
   ],
-  "zip_sha256": "__ZIP_SHA256__",
-  "installer_sha256": "__INSTALLER_SHA256__",
+  "zip_sha256": "eff442a30b36b78bcb11db7c33ab8d63d8747d9929e3a79f2c638e74b37f41f3",
+  "installer_sha256": "632df9d2c054e00c7ea4513516e5e5675ac777301a16147381334e296c6b368b",
   "download_url": "https://curamar.space/download.html",
   "critical": false,
   "integrity": {
@@ -38,6 +38,6 @@
     "v1.0.4": "af10ccc0432369d25ae856e708f478e359ff7fb8c2ffbc313ec476372acdf25b",
     "v1.0.5": "492fcf24175b7424a09e2fc162a47b7fb81e0793bd6e42affadc20cc108c36f5",
     "v1.1.0": "21add0271202c7565fcaabb16890f8450b185465acbeab0e9ae2039853a8332f",
-    "v1.1.1": "__FINGERPRINT__"
+    "v1.1.1": "4bedbab6e1fbd87a931731927dd83dec3010159a0042357ea777ff13e3cd0f7a"
   }
 }

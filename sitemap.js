@@ -36,6 +36,7 @@
         { t: "進化マップ（これから）", d: "今後の構想・開発状況", href: "/roadmap.html" },
         { t: "外部連携のつなぎ方", d: "自作ツールとつなぐ決まり（作る人向け）", href: "/external-link.html" },
         { t: "本物の見分け方", d: "公式の入手先・偽配布の注意", href: "/verify.html" },
+        { t: "Mac 版（準備中）", d: "ベータ版の準備とテスター募集", href: "/ligastmir-mac.html" },
         { t: "Afinastmir（姉妹ツール）", d: "マイクの声を整える分析ツール（準備中）", href: "/afinastmir.html" },
         { t: "サイトマップ", d: "全ページの一覧（このポップアップの固定ページ）", href: "/sitemap.html" }
       ]
